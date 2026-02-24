@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENSHŌ — Team Hub (Internal)</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --parchment: #f5f0e8;
+  --cream: #ede6d8;
+  --gold: #b8924a;
+  --gold-dark: #8a6a30;
+  --gold-light: #d4b06a;
+  --rust: #8b4513;
+  --slate: #5a5650;
+  --ash: #8a8480;
+  --mist: #d4cfc6;
+  --deep-black: #0d0c0a;
+  --off-black: #161412;
+  --green: #5a8a5a;
+  --green-muted: #3a6a3a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--deep-black);
+  color: var(--parchment);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hub {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ═══ HEADER ═══ */
+.hub-header {
+  text-align: center;
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid rgba(184,146,74,0.1);
+  margin-bottom: 3rem;
+}
+
+.hub-badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border: 1px solid rgba(139,69,19,0.3);
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1.5rem;
+}
+
+.hub-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.3rem;
+}
+
+.hub-title-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+  letter-spacing: 0.4em;
+  margin-bottom: 1rem;
+}
+
+.hub-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.6;
+}
+
+.hub-date {
+  font-size: 0.6rem;
+  color: var(--ash);
+  letter-spacing: 0.2em;
+  margin-top: 0.8rem;
+  opacity: 0.5;
+}
+
+/* ═══ STATUS BAR ═══ */
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.status-item {
+  padding: 1.2rem;
+  border: 1px solid rgba(184,146,74,0.08);
+  text-align: center;
+  background: rgba(184,146,74,0.015);
+}
+
+.status-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--gold-light);
+  margin-bottom: 0.2rem;
+}
+
+.status-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+@media (max-width: 600px) {
+  .status-bar { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══ SECTIONS ═══ */
+.hub-section {
+  margin-bottom: 3rem;
+}
+
+.hub-section-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(184,146,74,0.1);
+  margin-bottom: 1.5rem;
+}
+
+/* Asset cards */
+.asset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .asset-grid { grid-template-columns: 1fr; }
+}
+
+.asset-card {
+  border: 1px solid rgba(184,146,74,0.1);
+  padding: 1.5rem;
+  background: var(--off-black);
+  transition: border-color 0.2s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.asset-card:hover {
+  border-color: var(--gold-dark);
+}
+
+.asset-card-type {
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 0.6rem;
+}
+
+.asset-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--parchment);
+  margin-bottom: 0.4rem;
+}
+
+.asset-card-desc {
+  font-size: 0.75rem;
+  color: var(--ash);
+  line-height: 1.6;
+}
+
+.asset-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-complete .status-dot { background: var(--green); }
+.status-complete { color: var(--green); }
+
+.status-progress .status-dot { background: var(--gold); }
+.status-progress { color: var(--gold); }
+
+.status-pending .status-dot { background: var(--ash); }
+.status-pending { color: var(--ash); }
+
+/* Full-width asset */
+.asset-card-full {
+  grid-column: 1 / -1;
+}
+
+/* ═══ TEAM ROSTER ═══ */
+.roster-list {
+  list-style: none;
+}
+
+.roster-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(184,146,74,0.05);
+}
+
+.roster-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--parchment);
+}
+
+.roster-role {
+  font-size: 0.65rem;
+  color: var(--ash);
+  margin-top: 0.15rem;
+}
+
+.roster-status {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid;
+}
+
+.roster-confirmed {
+  color: var(--green);
+  border-color: rgba(90,138,90,0.3);
+  background: rgba(90,138,90,0.05);
+}
+
+.roster-pending {
+  color: var(--gold);
+  border-color: rgba(184,146,74,0.3);
+  background: rgba(184,146,74,0.05);
+}
+
+.roster-tbd {
+  color: var(--ash);
+  border-color: rgba(138,132,128,0.2);
+}
+
+.roster-action {
+  font-size: 0.6rem;
+  color: var(--gold-dark);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+
+.roster-action:hover { color: var(--gold-light); }
+
+@media (max-width: 600px) {
+  .roster-item { grid-template-columns: 1fr auto; gap: 0.8rem; }
+  .roster-action { grid-column: 1 / -1; }
+}
+
+/* ═══ TIMELINE ═══ */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(184,146,74,0.1);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 2rem 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.25rem;
+  top: 0.35rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dark);
+  background: var(--deep-black);
+}
+
+.timeline-item-done::before {
+  background: var(--green-muted);
+  border-color: var(--green);
+}
+
+.timeline-date {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--parchment);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-desc {
+  font-size: 0.75rem;
+  color: var(--ash);
+  line-height: 1.6;
+}
+
+/* ═══ NOTES ═══ */
+.notes-box {
+  border: 1px solid rgba(184,146,74,0.08);
+  padding: 2rem;
+  background: rgba(184,146,74,0.015);
+}
+
+.notes-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--parchment);
+  margin-bottom: 1rem;
+}
+
+.notes-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--mist);
+}
+
+.notes-text strong { color: var(--parchment); font-weight: 500; }
+
+/* ═══ FOOTER ═══ */
+.hub-footer {
+  text-align: center;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(184,146,74,0.06);
+  margin-top: 2rem;
+}
+
+.hub-footer-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(184,146,74,0.2);
+}
+</style>
+</head>
+<body>
+
+<div class="hub">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="hub-header">
+    <div class="hub-badge">Internal · Confidential</div>
+    <h1 class="hub-title">KENSHŌ</h1>
+    <div class="hub-title-jp">見 性</div>
+    <p class="hub-sub">Team Hub — Everything in one place.</p>
+    <div class="hub-date">Last updated: February 23, 2026</div>
+  </div>
+
+  <!-- ═══ STATUS BAR ═══ -->
+  <div class="status-bar">
+    <div class="status-item">
+      <div class="status-value">Oct '26</div>
+      <div class="status-label">Target Date</div>
+    </div>
+    <div class="status-item">
+      <div class="status-value">10–20</div>
+      <div class="status-label">Guests</div>
+    </div>
+    <div class="status-item">
+      <div class="status-value">$7.5K–$10K</div>
+      <div class="status-label">Ticket Price</div>
+    </div>
+    <div class="status-item">
+      <div class="status-value">$75K–$150K+</div>
+      <div class="status-label">Revenue Target</div>
+    </div>
+  </div>
+
+  <!-- ═══ BRAND & STRATEGY ASSETS ═══ -->
+  <div class="hub-section">
+    <div class="hub-section-title">Brand & Strategy Assets</div>
+    <div class="asset-grid">
+      <a href="/brand" class="asset-card" target="_blank">
+        <div class="asset-card-type">Foundation Document</div>
+        <div class="asset-card-name">Brand Bible</div>
+        <div class="asset-card-desc">Mission, vision, values, philosophy, four pillars, five-phase journey, nine modalities, voice & tone, brand architecture.</div>
+        <div class="asset-card-status status-complete"><span class="status-dot"></span> Complete</div>
+      </a>
+      <a href="/map" class="asset-card" target="_blank">
+        <div class="asset-card-type">Hero Visual</div>
+        <div class="asset-card-name">Journey Map</div>
+        <div class="asset-card-desc">Tokyo → Hakone → Kyoto passage map with experience markers, five phases legend, transformation section.</div>
+        <div class="asset-card-status status-complete"><span class="status-dot"></span> Complete</div>
+      </a>
+      <a href="/deck" class="asset-card" target="_blank">
+        <div class="asset-card-type">12-Slide Presentation</div>
+        <div class="asset-card-name">Pitch Deck</div>
+        <div class="asset-card-desc">Full scrollable deck for prospects and collaborators. Problem → Solution → Journey → Path → Experiences → Team → Investment → CTA.</div>
+        <div class="asset-card-status status-complete"><span class="status-dot"></span> Complete</div>
+      </a>
+      <a href="/prospectus" class="asset-card" target="_blank">
+        <div class="asset-card-type">Recruitment</div>
+        <div class="asset-card-name">Facilitator Prospectus</div>
+        <div class="asset-card-desc">One-pager for co-facilitator recruitment. Vision, details, confirmed team, collaboration tiers, compensation structure.</div>
+        <div class="asset-card-status status-complete"><span class="status-dot"></span> Complete</div>
+      </a>
+      <a href="/apply" class="asset-card" target="_blank">
+        <div class="asset-card-type">Enrollment</div>
+        <div class="asset-card-name">Application Page</div>
+        <div class="asset-card-desc">Four-section filtering form: Who You Are, Where You Are, Why Kenshō, The Practical. Referral tracking. Tier selection.</div>
+        <div class="asset-card-status status-complete"><span class="status-dot"></span> Complete</div>
+      </a>
+      <a href="/" class="asset-card" target="_blank">
+        <div class="asset-card-type">Public Website</div>
+        <div class="asset-card-name">Landing Page</div>
+        <div class="asset-card-desc">Full public-facing site. Hero → Promise → Problem → Journey → Path → Experiences → Pillars → Team → Included → Pricing → CTA.</div>
+        <div class="asset-card-status status-complete"><span class="status-dot"></span> Complete</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ TEAM ROSTER ═══ -->
+  <div class="hub-section">
+    <div class="hub-section-title">Facilitation Team</div>
+    <ul class="roster-list">
+      <li class="roster-item">
+        <div>
+          <div class="roster-name">Rocco Nugent</div>
+          <div class="roster-role">Founder · Creative Director · Lead Facilitator · Moon Theory</div>
+        </div>
+        <div class="roster-status roster-confirmed">Confirmed</div>
+        <span></span>
+      </li>
+      <li class="roster-item">
+        <div>
+          <div class="roster-name">Russell Feingold</div>
+          <div class="roster-role">Sound Healer · Heart Wisdom Teacher · Ceremony Nights</div>
+        </div>
+        <div class="roster-status roster-confirmed">Confirmed</div>
+        <span></span>
+      </li>
+      <li class="roster-item">
+        <div>
+          <div class="roster-name">Aubert Bastiat</div>
+          <div class="roster-role">Co-Holder · Teacher · Community · Aubrey Marcus Network</div>
+        </div>
+        <div class="roster-status roster-confirmed">Confirmed</div>
+        <a href="#" class="roster-action">Send Prospectus →</a>
+      </li>
+      <li class="roster-item">
+        <div>
+          <div class="roster-name">Belle Nugent</div>
+          <div class="roster-role">On the Ground · Cultural Bridge · Family Pillar</div>
+        </div>
+        <div class="roster-status roster-confirmed">Confirmed</div>
+        <span></span>
+      </li>
+      <li class="roster-item">
+        <div>
+          <div class="roster-name">Will Dupree</div>
+          <div class="roster-role">Potential Co-Facilitator · TBD Modality</div>
+        </div>
+        <div class="roster-status roster-pending">Outreach</div>
+        <a href="#" class="roster-action">Send Prospectus →</a>
+      </li>
+      <li class="roster-item">
+        <div>
+          <div class="roster-name">Gianna Purcell</div>
+          <div class="roster-role">Potential Co-Facilitator · TBD Modality</div>
+        </div>
+        <div class="roster-status roster-pending">Outreach</div>
+        <a href="#" class="roster-action">Send Prospectus →</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ═══ TIMELINE ═══ -->
+  <div class="hub-section">
+    <div class="hub-section-title">Key Milestones</div>
+    <div class="timeline">
+      <div class="timeline-item timeline-item-done">
+        <div class="timeline-date">February 2026</div>
+        <div class="timeline-title">Brand Foundation Complete</div>
+        <div class="timeline-desc">Name, brand bible, journey map, pitch deck, facilitator prospectus, application page, landing page — all built.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">March 2026</div>
+        <div class="timeline-title">Facilitator Outreach</div>
+        <div class="timeline-desc">Send prospectus to Will, Gianna, and any additional facilitators. Confirm final roster. Define compensation structures.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">March–April 2026</div>
+        <div class="timeline-title">Site Launch & Soft Open</div>
+        <div class="timeline-desc">Deploy landing page to moonco.co/kensho. Begin accepting applications. Combined audience seeding through Rocco + Aubert + Russell.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">April–May 2026</div>
+        <div class="timeline-title">Enrollment Window</div>
+        <div class="timeline-desc">Application review, intake calls, acceptances. Target: 10–20 confirmed guests by end of May. Early bird tier closes at 4 accepted.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">June 2026</div>
+        <div class="timeline-title">Japan Logistics Locked</div>
+        <div class="timeline-desc">Venue bookings confirmed (hotels, ryokan, machiya, temple rentals). Cultural experience providers booked. Photographer/videographer confirmed.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">August 2026</div>
+        <div class="timeline-title">Phase II — Preparation Begins</div>
+        <div class="timeline-desc">8-week online course launches. Welcome boxes ship. Weekly group calls begin. Private community opens. Cohort starts bonding.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">October 2026</div>
+        <div class="timeline-title">Phase III — The Passage</div>
+        <div class="timeline-desc">Tokyo → Hakone → Kyoto. 7 days. The core transformation. Jidai Matsuri Oct 22.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Nov 2026 – Jan 2027</div>
+        <div class="timeline-title">Phase IV — Integration</div>
+        <div class="timeline-desc">90-day integration. Monthly group calls. 1-on-1 coaching sessions. Action plan reviews. Alumni channel active.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">January 2027</div>
+        <div class="timeline-title">Kenshō 2027 Announced</div>
+        <div class="timeline-desc">Alumni get first access before public. Year 2 planning begins. The tradition continues.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KEY NUMBERS ═══ -->
+  <div class="hub-section">
+    <div class="hub-section-title">Financial Projections</div>
+    <div class="notes-box">
+      <div class="notes-text">
+        <strong>Conservative (10 guests × $8,500 avg):</strong> $85K gross · ~$60K–$70K net profit<br><br>
+        <strong>Target (15 guests × $8,500 avg):</strong> $127.5K gross · ~$102K–$112K net profit<br><br>
+        <strong>Dream (20 guests × $8,500 avg):</strong> $170K gross · ~$145K–$155K net profit<br><br>
+        <strong>Hard costs estimated:</strong> $15K–$25K (venue rentals, group meals, cultural bookings, Russell facilitator fee, photographer/videographer, supplies, insurance)<br><br>
+        <strong>Note:</strong> These projections assume Moon Co covers all programming costs. Guest flights and lodging are self-funded. Even at minimum enrollment (10 guests), this is Moon Co's most profitable single event.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DISTRIBUTION STRATEGY ═══ -->
+  <div class="hub-section">
+    <div class="hub-section-title">Distribution Strategy</div>
+    <div class="notes-box">
+      <div class="notes-text">
+        <strong>Core thesis:</strong> We don't need strangers. We need our combined communities to see this once, clearly.<br><br>
+        <strong>Rocco / Moon Co</strong> — Newsletter, social, direct outreach to warm leads<br>
+        <strong>Aubert Bastiat</strong> — Aubrey Marcus / Fit For Service network, social, shared content<br>
+        <strong>Russell Feingold</strong> — Sound healing community, word of mouth<br>
+        <strong>Will Dupree</strong> — His community (TBD)<br>
+        <strong>Gianna Purcell</strong> — Her community (TBD)<br><br>
+        <strong>Combined audience reach fills 10–20 spots without paid advertising.</strong> Each facilitator shares to their people. The application filter ensures quality. The price point ensures commitment.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NEXT ACTIONS ═══ -->
+  <div class="hub-section">
+    <div class="hub-section-title">Immediate Next Actions</div>
+    <div class="notes-box">
+      <div class="notes-text">
+        <strong>1. Send facilitator prospectus to Aubert</strong> — confirm scope of involvement, compensation preference, content co-creation plan<br><br>
+        <strong>2. Send facilitator prospectus to Will & Gianna</strong> — gauge interest, define modality, discuss compensation<br><br>
+        <strong>3. Deploy landing page</strong> — moonco.co/kensho or standalone Vercel deployment. Connect application form to backend (Formspree / Airtable / Google Forms)<br><br>
+        <strong>4. Begin soft seeding</strong> — share pitch deck in DMs to warmest prospects. Not public launch yet. Gauge response, refine messaging if needed<br><br>
+        <strong>5. Build 8-week online course curriculum outline</strong> — define module topics, weekly challenge structure, workbook contents<br><br>
+        <strong>6. Research Japan logistics</strong> — curate hotel/ryokan/machiya shortlist, price temple bookings, confirm Shunkoin availability, get photographer/videographer quotes
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="hub-footer">
+    <div class="hub-footer-text">
+      Moon Co · Kenshō 見性 · Internal Team Hub · Do Not Share Publicly
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

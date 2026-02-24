@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENSHŌ 見性 — A Transformational Passage Through Japan</title>
+<meta name="description" content="Kenshō is Moon Co's flagship transformational experience — a curated passage through Tokyo, Hakone, and Kyoto. October 2026. Application only.">
+<meta property="og:title" content="KENSHŌ 見性 — See Who You Are. Become The Change.">
+<meta property="og:description" content="A transformational passage through Japan. Tokyo · Hakone · Kyoto · October 2026. Application only.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --parchment: #f5f0e8;
+  --cream: #ede6d8;
+  --gold: #b8924a;
+  --gold-light: #d4b06a;
+  --gold-dark: #8a6a30;
+  --rust: #8b4513;
+  --moss: #4a5d3a;
+  --slate: #5a5650;
+  --ash: #8a8480;
+  --mist: #d4cfc6;
+  --deep-black: #0d0c0a;
+  --off-black: #161412;
+  --dark-surface: #1a1816;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--deep-black);
+  color: var(--parchment);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 2.5rem;
+  background: rgba(13,12,10,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(184,146,74,0.06);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--parchment);
+  text-decoration: none;
+}
+
+.nav-logo span {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.8rem;
+  color: var(--gold-dark);
+  margin-left: 0.5rem;
+  font-weight: 300;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-link:hover { color: var(--gold-light); }
+
+.nav-cta {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--gold-dark);
+  color: var(--gold-light);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--deep-black);
+}
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .nav-link { display: none; }
+}
+
+/* ═══════════════════════════════════════
+   SECTIONS
+   ═══════════════════════════════════════ */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.body-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--mist);
+  max-width: 650px;
+}
+
+.body-text strong { color: var(--parchment); font-weight: 500; }
+.body-text + .body-text { margin-top: 1.2rem; }
+
+/* JP watermark */
+.jp-watermark {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.04;
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(184,146,74,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(74,93,58,0.03) 0%, transparent 50%),
+    var(--deep-black);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.hero-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  font-weight: 200;
+  color: var(--gold-dark);
+  letter-spacing: 0.6em;
+  margin-bottom: 2.5rem;
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto 3rem;
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: 1rem 3rem;
+  border: 2px solid var(--gold);
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.hero-cta:hover {
+  background: var(--gold);
+  color: var(--deep-black);
+}
+
+.hero-meta {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-meta-item {
+  text-align: center;
+}
+
+.hero-meta-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--gold-light);
+}
+
+.hero-meta-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 0.15rem;
+}
+
+#hero .jp-watermark {
+  font-size: clamp(10rem, 30vw, 22rem);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ═══════════════════════════════════════
+   PROMISE STRIP
+   ═══════════════════════════════════════ */
+#promise {
+  padding: 4rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(184,146,74,0.06);
+  border-bottom: 1px solid rgba(184,146,74,0.06);
+  background: var(--off-black);
+}
+
+.promise-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--mist);
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.promise-text strong { color: var(--parchment); }
+
+/* ═══════════════════════════════════════
+   THE PROBLEM
+   ═══════════════════════════════════════ */
+#problem {
+  padding: 7rem 2rem;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(139,69,19,0.04) 0%, transparent 50%),
+    var(--deep-black);
+}
+
+/* ═══════════════════════════════════════
+   THE JOURNEY (Five Phases)
+   ═══════════════════════════════════════ */
+#journey {
+  padding: 7rem 2rem;
+  background: var(--off-black);
+}
+
+.phases-strip {
+  display: flex;
+  gap: 0;
+  margin: 3rem 0;
+}
+
+.phase-item {
+  flex: 1;
+  padding: 2rem 1.2rem;
+  border: 1px solid rgba(184,146,74,0.08);
+  text-align: center;
+  position: relative;
+}
+
+.phase-item + .phase-item { border-left: none; }
+
+.phase-item-number {
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 0.8rem;
+}
+
+.phase-item-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.8rem;
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 0.5rem;
+}
+
+.phase-item-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--parchment);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.3rem;
+}
+
+.phase-item-desc {
+  font-size: 0.7rem;
+  color: var(--ash);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .phases-strip { flex-direction: column; }
+  .phase-item + .phase-item { border-left: 1px solid rgba(184,146,74,0.08); border-top: none; }
+}
+
+/* ═══════════════════════════════════════
+   THE PATH (Three Cities)
+   ═══════════════════════════════════════ */
+#path {
+  padding: 7rem 2rem;
+  background:
+    radial-gradient(ellipse at 60% 30%, rgba(184,146,74,0.04) 0%, transparent 50%),
+    var(--deep-black);
+}
+
+.path-cities {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.city-card {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.city-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.city-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.5rem;
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.25;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.city-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--parchment);
+  margin-bottom: 0.2rem;
+}
+
+.city-meaning {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--gold-dark);
+  margin-bottom: 1.2rem;
+}
+
+.city-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--mist);
+  margin-bottom: 1.5rem;
+}
+
+.city-experiences {
+  list-style: none;
+}
+
+.city-experiences li {
+  font-size: 0.72rem;
+  color: var(--ash);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(184,146,74,0.05);
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.city-experiences li::before {
+  content: '◆';
+  font-size: 0.3rem;
+  color: var(--gold-dark);
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .path-cities { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+/* ═══════════════════════════════════════
+   EXPERIENCES GRID
+   ═══════════════════════════════════════ */
+#experiences {
+  padding: 7rem 2rem;
+  background: var(--off-black);
+}
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(184,146,74,0.06);
+  margin-top: 3rem;
+}
+
+.exp-cell {
+  background: var(--off-black);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.exp-cell:hover { background: rgba(184,146,74,0.03); }
+
+.exp-cell-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2rem;
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.35;
+  margin-bottom: 0.5rem;
+}
+
+.exp-cell-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--parchment);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.exp-cell-desc {
+  font-size: 0.7rem;
+  color: var(--ash);
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .exp-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ═══════════════════════════════════════
+   THE PILLARS
+   ═══════════════════════════════════════ */
+#pillars {
+  padding: 7rem 2rem;
+  background: var(--deep-black);
+}
+
+.pillars-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.pillar-card {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px solid rgba(184,146,74,0.06);
+}
+
+.pillar-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.5rem;
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.4;
+  margin-bottom: 0.5rem;
+}
+
+.pillar-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--parchment);
+  margin-bottom: 0.3rem;
+}
+
+.pillar-desc {
+  font-size: 0.75rem;
+  color: var(--ash);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .pillars-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══════════════════════════════════════
+   THE TEAM
+   ═══════════════════════════════════════ */
+#team {
+  padding: 7rem 2rem;
+  background: var(--off-black);
+}
+
+.team-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.team-card {
+  padding: 2rem;
+  border: 1px solid rgba(184,146,74,0.06);
+  background: rgba(184,146,74,0.015);
+}
+
+.team-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--parchment);
+  margin-bottom: 0.3rem;
+}
+
+.team-card-role {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.team-card-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--mist);
+}
+
+@media (max-width: 768px) {
+  .team-row { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════
+   WHAT'S INCLUDED
+   ═══════════════════════════════════════ */
+#included {
+  padding: 7rem 2rem;
+  background: var(--deep-black);
+}
+
+.included-table {
+  margin-top: 3rem;
+  border: 1px solid rgba(184,146,74,0.1);
+}
+
+.included-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border-bottom: 1px solid rgba(184,146,74,0.06);
+}
+
+.included-row:last-child { border-bottom: none; }
+
+.included-label {
+  padding: 1.2rem 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--ash);
+  border-right: 1px solid rgba(184,146,74,0.06);
+  display: flex;
+  align-items: flex-start;
+}
+
+.included-value {
+  padding: 1.2rem 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--mist);
+  line-height: 1.7;
+}
+
+.included-value strong { color: var(--parchment); font-weight: 500; }
+
+@media (max-width: 600px) {
+  .included-row { grid-template-columns: 1fr; }
+  .included-label { border-right: none; border-bottom: 1px solid rgba(184,146,74,0.04); padding-bottom: 0.5rem; }
+}
+
+/* ═══════════════════════════════════════
+   INVESTMENT / PRICING
+   ═══════════════════════════════════════ */
+#investment {
+  padding: 7rem 2rem;
+  background: var(--off-black);
+}
+
+.pricing-tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.tier {
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(184,146,74,0.1);
+  text-align: center;
+  position: relative;
+}
+
+.tier-featured {
+  border-color: var(--gold-dark);
+  background: rgba(184,146,74,0.03);
+}
+
+.tier-featured::before {
+  content: 'MOST POPULAR';
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  background: var(--gold);
+  color: var(--deep-black);
+  padding: 0.25rem 1rem;
+}
+
+.tier-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--parchment);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+}
+
+.tier-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.tier-note {
+  font-size: 0.7rem;
+  color: var(--ash);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.tier-cta {
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  border: 1px solid var(--gold-dark);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.tier-cta:hover {
+  background: var(--gold);
+  color: var(--deep-black);
+}
+
+.tier-featured .tier-cta {
+  background: var(--gold);
+  color: var(--deep-black);
+  border-color: var(--gold);
+}
+
+.tier-featured .tier-cta:hover {
+  background: var(--gold-light);
+}
+
+@media (max-width: 768px) {
+  .pricing-tiers { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+}
+
+/* ═══════════════════════════════════════
+   TRANSFORMATION SECTION
+   ═══════════════════════════════════════ */
+#transformation {
+  padding: 7rem 2rem;
+  background: var(--deep-black);
+}
+
+.transform-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  margin-top: 3rem;
+  max-width: 800px;
+}
+
+.transform-col { padding: 0 2rem; }
+
+.transform-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1.5rem;
+}
+
+.transform-item {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--mist);
+  line-height: 1.6;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(184,146,74,0.05);
+}
+
+.transform-item-fade {
+  color: var(--ash);
+  text-decoration: line-through;
+  text-decoration-color: rgba(184,146,74,0.2);
+}
+
+.transform-arrow {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold-dark), transparent);
+  opacity: 0.3;
+  position: relative;
+}
+
+.transform-arrow::before {
+  content: '⟶';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold-dark);
+  background: var(--deep-black);
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .transform-grid { grid-template-columns: 1fr; }
+  .transform-arrow { width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--gold-dark), transparent); margin: 1rem 0; }
+  .transform-arrow::before { content: '⟱'; }
+  .transform-col { padding: 0; }
+}
+
+/* ═══════════════════════════════════════
+   SOCIAL PROOF / TESTIMONIALS
+   ═══════════════════════════════════════ */
+#proof {
+  padding: 5rem 2rem;
+  background: var(--off-black);
+  text-align: center;
+  border-top: 1px solid rgba(184,146,74,0.06);
+  border-bottom: 1px solid rgba(184,146,74,0.06);
+}
+
+.proof-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--mist);
+  max-width: 600px;
+  margin: 0 auto 1rem;
+}
+
+.proof-attribution {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+/* ═══════════════════════════════════════
+   FINAL CTA
+   ═══════════════════════════════════════ */
+#apply {
+  padding: 8rem 2rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(184,146,74,0.05) 0%, transparent 50%),
+    var(--deep-black);
+  position: relative;
+}
+
+#apply .jp-watermark {
+  font-size: clamp(8rem, 25vw, 18rem);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.apply-seal {
+  width: 60px;
+  height: 60px;
+  border: 1.5px solid var(--gold-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  opacity: 0.5;
+}
+
+.apply-seal span {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  color: var(--gold-dark);
+}
+
+.apply-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.apply-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.apply-btn {
+  display: inline-block;
+  padding: 1.2rem 4rem;
+  border: 2px solid var(--gold);
+  background: var(--gold);
+  color: var(--deep-black);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 2;
+}
+
+.apply-btn:hover {
+  background: transparent;
+  color: var(--gold-light);
+}
+
+.apply-note {
+  font-size: 0.7rem;
+  color: var(--ash);
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+footer {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(184,146,74,0.06);
+}
+
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--slate);
+  line-height: 1.8;
+  max-width: 400px;
+  margin: 0 auto 1.5rem;
+}
+
+.footer-brand {
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(184,146,74,0.2);
+}
+
+/* ═══════════════════════════════════════
+   SMOOTH REVEAL ANIMATION
+   ═══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">KENSHŌ <span>見性</span></a>
+  <div class="nav-links">
+    <a href="#journey" class="nav-link">Journey</a>
+    <a href="#path" class="nav-link">The Path</a>
+    <a href="#team" class="nav-link">Team</a>
+    <a href="#investment" class="nav-link">Investment</a>
+    <a href="/apply" class="nav-cta">Apply Now</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="jp-watermark">見性</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Moon Co. Presents</div>
+    <h1 class="hero-title">KENSHŌ</h1>
+    <div class="hero-jp">見 性 の 道</div>
+    <p class="hero-sub">
+      A transformational passage through Japan.<br>
+      See who you are. Become the change.
+    </p>
+    <a href="/apply" class="hero-cta">Begin Your Application</a>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">October 2026</div>
+        <div class="hero-meta-label">The Passage</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">Tokyo → Hakone → Kyoto</div>
+        <div class="hero-meta-label">The Path</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">10–20 Guests</div>
+        <div class="hero-meta-label">Application Only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROMISE ═══ -->
+<section id="promise">
+  <p class="promise-text">
+    You will arrive carrying the weight of who you've been told to be.<br>
+    You will leave <strong>knowing who you are</strong>.<br>
+    Not because we gave you something new —<br>
+    but because we helped you see what was already there.
+  </p>
+</section>
+
+<!-- ═══ THE PROBLEM ═══ -->
+<section id="problem">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Truth</div>
+    <h2 class="section-title">You've done the work. <em>Something's still missing.</em></h2>
+    <p class="body-text">
+      You've built the life. The career. The relationships. But underneath the achievement is a quiet hum — a feeling that the person living this life isn't entirely <strong>you</strong>.
+    </p>
+    <p class="body-text">
+      That feeling has a name: <strong>FOMO</strong>. Not the social media kind. The existential kind. The fear that somewhere, somehow, you're missing the life you were actually meant to live.
+    </p>
+    <p class="body-text">
+      Therapy helped. Books helped. Retreats helped. But none of them fully closed the gap between who you are and who you know you're called to be. Because the gap isn't about knowledge. It's about <strong>identity</strong>. And identity doesn't shift in a weekend.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ THE JOURNEY ═══ -->
+<section id="journey">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Journey</div>
+    <h2 class="section-title">Five phases. <em>One passage.</em></h2>
+    <p class="body-text">
+      Kenshō is not a retreat. It's a <strong>five-phase transformational journey</strong> that begins eight weeks before Japan and continues ninety days after you return. The preparation builds the muscle. The passage cracks you open. The integration ensures it lasts.
+    </p>
+    <div class="phases-strip">
+      <div class="phase-item">
+        <div class="phase-item-number">Phase I</div>
+        <div class="phase-item-jp">門</div>
+        <div class="phase-item-name">The Gate</div>
+        <div class="phase-item-desc">Application & intake call. We assess fit — not résumé.</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-number">Phase II</div>
+        <div class="phase-item-jp">備</div>
+        <div class="phase-item-name">Preparation</div>
+        <div class="phase-item-desc">8-week online course. Weekly calls. Weekly challenges. Workbook ships to your door.</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-number">Phase III</div>
+        <div class="phase-item-jp">道</div>
+        <div class="phase-item-name">The Passage</div>
+        <div class="phase-item-desc">7 days in Japan. Tokyo → Hakone → Kyoto. The core transformation.</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-number">Phase IV</div>
+        <div class="phase-item-jp">帰</div>
+        <div class="phase-item-name">Return</div>
+        <div class="phase-item-desc">90 days of integration. Monthly calls. 1-on-1 coaching. Action plan accountability.</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-item-number">Phase V</div>
+        <div class="phase-item-jp">灯</div>
+        <div class="phase-item-name">The Light</div>
+        <div class="phase-item-desc">Alumni community. First access to future retreats. The lighthouse, lit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE PATH ═══ -->
+<section id="path">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Path Through Japan</div>
+    <h2 class="section-title">Tokyo → Hakone → <em>Kyoto</em></h2>
+    <p class="body-text">
+      Three cities. Each one a chapter. The future. The purification. The passage. You don't just visit Japan — you move through it the way ancient pilgrims did, and each stop strips another layer until you arrive at what was always underneath.
+    </p>
+    <div class="path-cities">
+      <div class="city-card">
+        <div class="city-jp">東京</div>
+        <div class="city-name">Tokyo</div>
+        <div class="city-meaning">The Arrival — See</div>
+        <div class="city-desc">You land in the electric now. The sensory overload of Tokyo is the mirror — it shows you how much noise you've been carrying.</div>
+        <ul class="city-experiences">
+          <li>Welcome dinner — first breaking of bread</li>
+          <li>Opening ceremony — intentions set</li>
+          <li>Meiji Shrine morning — silence inside the city</li>
+          <li>Moon Theory Session I — "The Architecture of Identity"</li>
+        </ul>
+      </div>
+      <div class="city-card">
+        <div class="city-jp">箱根</div>
+        <div class="city-name">Hakone</div>
+        <div class="city-meaning">The Purification — Purify</div>
+        <div class="city-desc">The mountains strip the noise. Hot springs dissolve the armor. Mt. Fuji watches. Hakone's job is to empty you before the passage begins.</div>
+        <ul class="city-experiences">
+          <li>Ryokan — traditional inn, tatami, kaiseki</li>
+          <li>Onsen purification — hot springs immersion</li>
+          <li>Sound healing session — Russell Feingold</li>
+          <li>First vulnerability circle</li>
+          <li>Evening silence practice</li>
+        </ul>
+      </div>
+      <div class="city-card">
+        <div class="city-jp">京都</div>
+        <div class="city-name">Kyoto</div>
+        <div class="city-meaning">The Passage — Anchor & Become</div>
+        <div class="city-desc">The ancient city. 1,600 temples. Three days of core programming. Everything you've prepared for converges here. You leave Kyoto knowing who you are.</div>
+        <ul class="city-experiences">
+          <li>Fushimi Inari sunrise — 10,000 gates, silent walk</li>
+          <li>Moon Theory Sessions II–IV — Deep work</li>
+          <li>Zazen at Shunkoin Temple</li>
+          <li>Kintsugi — repair your bowl with gold</li>
+          <li>Hot seat coaching — your breakthrough, witnessed</li>
+          <li>Peak ceremony night — fire + sound healing in temple garden</li>
+          <li>Closing ceremony — 90-day plans sealed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCES ═══ -->
+<section id="experiences">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Experiences</div>
+    <h2 class="section-title">Things you <em>cannot do alone.</em></h2>
+    <p class="body-text">Private sessions. Closed temple openings. Experiences curated for this group only.</p>
+    <div class="exp-grid">
+      <div class="exp-cell"><div class="exp-cell-jp">座</div><div class="exp-cell-name">Zazen</div><div class="exp-cell-desc">Seated meditation at Shunkoin Temple</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">金</div><div class="exp-cell-name">Kintsugi</div><div class="exp-cell-desc">Repair brokenness with gold</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">音</div><div class="exp-cell-name">Sound Healing</div><div class="exp-cell-desc">Crystal bowls, Tibetan bowls, voice</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">茶</div><div class="exp-cell-name">Tea Ceremony</div><div class="exp-cell-desc">Presence made physical</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">書</div><div class="exp-cell-name">Calligraphy</div><div class="exp-cell-desc">Brushwork as meditation</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">湯</div><div class="exp-cell-name">Onsen</div><div class="exp-cell-desc">Hot springs purification</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">鳥</div><div class="exp-cell-name">Fushimi Inari</div><div class="exp-cell-desc">10,000 torii gates at dawn</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">火</div><div class="exp-cell-name">Fire Ceremony</div><div class="exp-cell-desc">Peak night in the temple garden</div></div>
+      <div class="exp-cell"><div class="exp-cell-jp">祭</div><div class="exp-cell-name">Jidai Matsuri</div><div class="exp-cell-desc">Festival of the Ages — Oct 22</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE PILLARS ═══ -->
+<section id="pillars">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Framework</div>
+    <h2 class="section-title">Four pillars. <em>One truth.</em></h2>
+    <p class="body-text">Every element of Kenshō serves one of these four pillars. They are concurrent layers that deepen across the entire journey.</p>
+    <div class="pillars-row">
+      <div class="pillar-card"><div class="pillar-jp">見</div><div class="pillar-name">See</div><div class="pillar-desc">Dissolve the false identity. See truth of who you are.</div></div>
+      <div class="pillar-card"><div class="pillar-jp">清</div><div class="pillar-name">Purify</div><div class="pillar-desc">Release what no longer serves. The fire.</div></div>
+      <div class="pillar-card"><div class="pillar-jp">錨</div><div class="pillar-name">Anchor</div><div class="pillar-desc">Build new architecture. Choose where attention goes. The gold.</div></div>
+      <div class="pillar-card"><div class="pillar-jp">成</div><div class="pillar-name">Become</div><div class="pillar-desc">Return to the world, transformed. The lighthouse, lit.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE TEAM ═══ -->
+<section id="team">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Facilitation</div>
+    <h2 class="section-title">The people holding <em>the space.</em></h2>
+    <p class="body-text">Nobody pays for content. They pay for the humans in the room.</p>
+    <div class="team-row">
+      <div class="team-card">
+        <div class="team-card-name">Rocco Nugent</div>
+        <div class="team-card-role">Founder · Creative Director · Lead Facilitator</div>
+        <div class="team-card-desc">Moon Theory architect. 15+ years in creative direction for major entertainment brands. Leads curriculum, 1-on-1 coaching, and hot seats. The person who saw the lighthouse and decided to build a path to it.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-name">Russell Feingold</div>
+        <div class="team-card-role">Sound Healer · Heart Wisdom Teacher</div>
+        <div class="team-card-desc">Co-facilitates ceremony nights. Crystal bowls, Tibetan bowls, voice medicine. The sonic architect of the passage. His sound work doesn't accompany the transformation — it produces it.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-name">Aubert Bastiat</div>
+        <div class="team-card-role">Co-Holder · Teacher · Community Builder</div>
+        <div class="team-card-desc">Connected to Aubrey Marcus and the Fit For Service community. Co-holds the container with warmth, depth, and the kind of presence that makes a room feel safe enough to break open.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-name">+ Guest Facilitators</div>
+        <div class="team-card-role">Expanding Based on Cohort</div>
+        <div class="team-card-desc">Additional facilitators confirmed based on alignment and what this specific group of humans needs. Each one brings their own modality and their own community.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHAT'S INCLUDED ═══ -->
+<section id="included">
+  <div class="section-inner reveal">
+    <div class="eyebrow">What's Included</div>
+    <h2 class="section-title">Everything except <em>your flight.</em></h2>
+    <div class="included-table">
+      <div class="included-row"><div class="included-label">Pre-Retreat</div><div class="included-value"><strong>8-week online course</strong> — video modules, weekly group calls, weekly challenges, private community, Kenshō Workbook shipped to your door</div></div>
+      <div class="included-row"><div class="included-label">In Japan</div><div class="included-value"><strong>All programming & experiences</strong> — Moon Theory sessions, sound ceremonies, zazen, kintsugi, tea ceremony, calligraphy, hot seats, 1-on-1 coaching, group meals, cultural excursions</div></div>
+      <div class="included-row"><div class="included-label">Post-Retreat</div><div class="included-value"><strong>90-day integration</strong> — 3 monthly group calls, 1-on-1 coaching session with Rocco, alumni community, action plan accountability</div></div>
+      <div class="included-row"><div class="included-label">Content</div><div class="included-value"><strong>Professional capture</strong> — photographer + videographer for documentary-grade personal and group assets</div></div>
+      <div class="included-row"><div class="included-label">Not Included</div><div class="included-value">Flights & lodging — curated shortlist provided so you book what fits your style and budget</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INVESTMENT ═══ -->
+<section id="investment">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Investment</div>
+    <h2 class="section-title">Three ways <em>in.</em></h2>
+    <p class="body-text">Payment plans available for all tiers. This is an investment in who you become — not a transaction for a trip.</p>
+    <div class="pricing-tiers">
+      <div class="tier">
+        <div class="tier-name">Early Enrollment</div>
+        <div class="tier-price">$7,500</div>
+        <div class="tier-note">First 4 accepted applicants<br>Full journey access<br>Limited availability</div>
+        <a href="/apply" class="tier-cta">Apply Now</a>
+      </div>
+      <div class="tier tier-featured">
+        <div class="tier-name">Standard Enrollment</div>
+        <div class="tier-price">$8,500</div>
+        <div class="tier-note">Full journey access<br>All programming & experiences<br>90-day integration</div>
+        <a href="/apply" class="tier-cta">Apply Now</a>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Premium Enrollment</div>
+        <div class="tier-price">$10,000</div>
+        <div class="tier-note">Everything in Standard +<br>Additional 1-on-1 session with Rocco<br>Priority seating for Kenshō 2027</div>
+        <a href="/apply" class="tier-cta">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRANSFORMATION ═══ -->
+<section id="transformation">
+  <div class="section-inner reveal">
+    <div class="eyebrow">The Shift</div>
+    <h2 class="section-title">What changes <em>inside you.</em></h2>
+    <div class="transform-grid">
+      <div class="transform-col">
+        <div class="transform-label">You Arrive Carrying</div>
+        <div class="transform-item transform-item-fade">The identity others built for you</div>
+        <div class="transform-item transform-item-fade">FOMO — fear you're missing your real life</div>
+        <div class="transform-item transform-item-fade">Stories about who you are</div>
+        <div class="transform-item transform-item-fade">Patterns that once protected, now imprison</div>
+        <div class="transform-item transform-item-fade">A life built on noise, not signal</div>
+      </div>
+      <div class="transform-arrow"></div>
+      <div class="transform-col">
+        <div class="transform-label">You Leave Knowing</div>
+        <div class="transform-item">Who you actually are — beneath the armor</div>
+        <div class="transform-item">Where your attention goes — by choice</div>
+        <div class="transform-item">A daily practice anchoring your identity</div>
+        <div class="transform-item">A community doing the same work</div>
+        <div class="transform-item">The lived experience of kenshō</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL PROOF ═══ -->
+<section id="proof">
+  <p class="proof-quote">
+    "It is darkest at the base of the lighthouse."<br>
+    The truth you're seeking is already where you stand.<br>
+    Kenshō is the moment you see it.
+  </p>
+  <div class="proof-attribution">— Tōdai Moto Kurashi · Japanese Proverb</div>
+</section>
+
+<!-- ═══ APPLY CTA ═══ -->
+<section id="apply">
+  <div class="jp-watermark">灯</div>
+  <div class="apply-seal"><span>月</span></div>
+  <h2 class="apply-title">The passage begins with a single step.</h2>
+  <p class="apply-sub">
+    10–20 spots. Application only. October 2026.<br>
+    We're not looking for the most accomplished. We're looking for the most ready.
+  </p>
+  <a href="/apply" class="apply-btn">Begin Your Application</a>
+  <p class="apply-note">After submitting, our team will reach out within 5 business days for a brief intake call.</p>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p class="footer-tagline">
+    "Where attention goes, energy flows."<br>
+    See who you are. Become the change.
+  </p>
+  <div class="footer-brand">Moon Co · Kenshō 見性 · © 2026</div>
+</footer>
+
+<!-- Scroll reveal -->
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

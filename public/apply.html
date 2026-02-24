@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — KENSHŌ 見性</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --parchment: #f5f0e8;
+  --cream: #ede6d8;
+  --gold: #b8924a;
+  --gold-dark: #8a6a30;
+  --gold-light: #d4b06a;
+  --rust: #8b4513;
+  --slate: #5a5650;
+  --ash: #8a8480;
+  --mist: #c8c0b4;
+  --deep-black: #0d0c0a;
+  --off-black: #161412;
+  --field-bg: rgba(245,240,232,0.04);
+  --field-border: rgba(184,146,74,0.15);
+  --field-focus: rgba(184,146,74,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--deep-black);
+  color: var(--parchment);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════ */
+
+.hero {
+  text-align: center;
+  padding: 5rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '見性';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(8rem, 20vw, 16rem);
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+  letter-spacing: 0.5em;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-divider-line {
+  width: 60px;
+  height: 1px;
+  background: var(--gold-dark);
+  opacity: 0.3;
+}
+
+.hero-divider-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--gold-dark);
+  transform: rotate(45deg);
+  opacity: 0.4;
+}
+
+/* ═══════════════════════════════════════
+   INTRO SECTION
+   ═══════════════════════════════════════ */
+
+.intro {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 2rem 2rem 3rem;
+  text-align: center;
+}
+
+.intro-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--mist);
+}
+
+.intro-text strong {
+  color: var(--parchment);
+  font-weight: 500;
+}
+
+.intro-text + .intro-text {
+  margin-top: 1.2rem;
+}
+
+.intro-details {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.intro-detail {
+  text-align: center;
+}
+
+.intro-detail-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
+.intro-detail-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 0.2rem;
+}
+
+/* ═══════════════════════════════════════
+   FORM
+   ═══════════════════════════════════════ */
+
+.form-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+}
+
+.form-section {
+  margin-bottom: 3rem;
+}
+
+.form-section-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(184,146,74,0.12);
+}
+
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field-label {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--parchment);
+  margin-bottom: 0.5rem;
+}
+
+.field-hint {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--ash);
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  color: var(--parchment);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+.field-input::placeholder {
+  color: rgba(184,146,74,0.25);
+  font-style: italic;
+}
+
+.field-input:focus,
+.field-select:focus {
+  border-color: var(--field-focus);
+  background: rgba(245,240,232,0.06);
+}
+
+.field-textarea {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  color: var(--parchment);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  min-height: 120px;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+  outline: none;
+  border-radius: 0;
+  line-height: 1.7;
+}
+
+.field-textarea::placeholder {
+  color: rgba(184,146,74,0.25);
+  font-style: italic;
+}
+
+.field-textarea:focus {
+  border-color: var(--field-focus);
+  background: rgba(245,240,232,0.06);
+}
+
+.field-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238a6a30' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+.field-select option {
+  background: var(--ink);
+  color: var(--parchment);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Radio / Checkbox groups */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--mist);
+}
+
+.radio-label:hover {
+  border-color: var(--field-focus);
+  background: rgba(245,240,232,0.06);
+}
+
+.radio-label input[type="radio"],
+.radio-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--gold-dark);
+  background: transparent;
+  flex-shrink: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+  border-radius: 50%;
+}
+
+.radio-label input[type="radio"]:checked,
+.radio-label input[type="checkbox"]:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.radio-label input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--deep-black);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.radio-label input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--deep-black);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════
+   SUBMIT SECTION
+   ═══════════════════════════════════════ */
+
+.submit-section {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(184,146,74,0.1);
+}
+
+.submit-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ash);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.submit-btn {
+  display: inline-block;
+  padding: 1rem 3rem;
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: var(--gold);
+  color: var(--deep-black);
+}
+
+.submit-footer {
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(184,146,74,0.2);
+  margin-top: 2rem;
+}
+
+/* ═══════════════════════════════════════
+   BOTTOM QUOTE
+   ═══════════════════════════════════════ */
+
+.bottom-quote {
+  text-align: center;
+  padding: 3rem 2rem 4rem;
+  border-top: 1px solid rgba(184,146,74,0.08);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.bottom-quote-seal {
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  opacity: 0.4;
+}
+
+.bottom-quote-seal span {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  color: var(--gold-dark);
+}
+
+.bottom-quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--slate);
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-eyebrow">Moon Co. Presents</div>
+  <h1 class="hero-title">Apply for KENSHŌ</h1>
+  <div class="hero-jp">見 性</div>
+  <p class="hero-sub">
+    A transformational passage through Japan.<br>
+    Tokyo · Hakone · Kyoto · October 2026.
+  </p>
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <div class="hero-divider-dot"></div>
+    <div class="hero-divider-line"></div>
+  </div>
+</header>
+
+<!-- ═══ INTRO ═══ -->
+<div class="intro">
+  <p class="intro-text">
+    Kenshō is an application-only experience. We're not looking for the most accomplished people in the room — we're looking for the most <strong>ready</strong>. This application helps us understand who you are, where you are in your journey, and whether this container is right for you right now.
+  </p>
+  <p class="intro-text">
+    There are no wrong answers. Be honest. Be real. That's all we ask.
+  </p>
+  <div class="intro-details">
+    <div class="intro-detail">
+      <div class="intro-detail-value">10–20 Spots</div>
+      <div class="intro-detail-label">Application Only</div>
+    </div>
+    <div class="intro-detail">
+      <div class="intro-detail-value">October 2026</div>
+      <div class="intro-detail-label">Japan</div>
+    </div>
+    <div class="intro-detail">
+      <div class="intro-detail-value">$7,500–$10,000</div>
+      <div class="intro-detail-label">Investment</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ THE FORM ═══ -->
+<form class="form-container" action="#" method="POST" id="kensho-application">
+
+  <!-- SECTION 1: WHO YOU ARE -->
+  <div class="form-section">
+    <div class="form-section-title">I · Who You Are</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">First Name</label>
+        <input type="text" class="field-input" name="first_name" required placeholder="Your first name">
+      </div>
+      <div class="field">
+        <label class="field-label">Last Name</label>
+        <input type="text" class="field-input" name="last_name" required placeholder="Your last name">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Email</label>
+        <input type="email" class="field-input" name="email" required placeholder="your@email.com">
+      </div>
+      <div class="field">
+        <label class="field-label">Phone</label>
+        <input type="tel" class="field-input" name="phone" placeholder="+1 (555) 000-0000">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">City</label>
+        <input type="text" class="field-input" name="city" placeholder="Where you live">
+      </div>
+      <div class="field">
+        <label class="field-label">Instagram Handle</label>
+        <input type="text" class="field-input" name="instagram" placeholder="@yourusername">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What do you do?</label>
+      <div class="field-hint">Your work, your craft, the thing you spend your days on. Keep it real — titles are optional.</div>
+      <textarea class="field-textarea" name="what_you_do" placeholder="I'm a..."></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WHERE YOU ARE -->
+  <div class="form-section">
+    <div class="form-section-title">II · Where You Are</div>
+
+    <div class="field">
+      <label class="field-label">What are you searching for right now?</label>
+      <div class="field-hint">Not what you think you should say. What's actually keeping you up at night? What's the thing you can't stop thinking about but haven't been able to solve?</div>
+      <textarea class="field-textarea" name="searching_for" style="min-height: 150px;" placeholder="Be honest. There are no wrong answers."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How would you describe the gap between who you are and who you know you're meant to be?</label>
+      <div class="field-hint">This is the core question of Kenshō. Take a moment with it.</div>
+      <textarea class="field-textarea" name="the_gap" style="min-height: 150px;" placeholder="The distance between where I am and where I feel called to be is..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Have you done inner work before?</label>
+      <div class="field-hint">Therapy, coaching, retreats, meditation, breathwork, plant medicine, 12-step, spiritual direction — whatever it looked like for you.</div>
+      <textarea class="field-textarea" name="inner_work" placeholder="Any and all previous experience..."></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WHY KENSHŌ -->
+  <div class="form-section">
+    <div class="form-section-title">III · Why Kenshō</div>
+
+    <div class="field">
+      <label class="field-label">Why this experience?</label>
+      <div class="field-hint">What about Kenshō specifically caught your attention? Was it the Japan setting, the curriculum, a specific facilitator, a friend's recommendation? We want to know what pulled you in.</div>
+      <textarea class="field-textarea" name="why_kensho" placeholder="I was drawn to Kenshō because..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How did you hear about Kenshō?</label>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="referral_source" value="rocco"> Rocco Nugent / Moon Co</label>
+        <label class="radio-label"><input type="radio" name="referral_source" value="aubert"> Aubert Bastiat</label>
+        <label class="radio-label"><input type="radio" name="referral_source" value="russell"> Russell Feingold</label>
+        <label class="radio-label"><input type="radio" name="referral_source" value="friend"> A friend or colleague</label>
+        <label class="radio-label"><input type="radio" name="referral_source" value="social"> Social media</label>
+        <label class="radio-label"><input type="radio" name="referral_source" value="other"> Other</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">If someone referred you, who?</label>
+      <input type="text" class="field-input" name="referral_name" placeholder="Their name (optional)">
+    </div>
+  </div>
+
+  <!-- SECTION 4: THE PRACTICAL -->
+  <div class="form-section">
+    <div class="form-section-title">IV · The Practical</div>
+
+    <div class="field">
+      <label class="field-label">Enrollment tier</label>
+      <div class="field-hint">Early enrollment ($7,500) is available to the first 4 accepted applicants. Payment plans available for all tiers.</div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="tier" value="early"> Early Enrollment — $7,500 (first 4 spots)</label>
+        <label class="radio-label"><input type="radio" name="tier" value="standard"> Standard Enrollment — $8,500</label>
+        <label class="radio-label"><input type="radio" name="tier" value="premium"> Premium Enrollment — $10,000 (includes additional 1-on-1 session)</label>
+        <label class="radio-label"><input type="radio" name="tier" value="payment_plan"> I'd like to discuss a payment plan</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Have you traveled to Japan before?</label>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="japan_before" value="yes"> Yes</label>
+        <label class="radio-label"><input type="radio" name="japan_before" value="no"> No — this will be my first time</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Any dietary restrictions, allergies, or accessibility needs we should know about?</label>
+      <textarea class="field-textarea" name="needs" style="min-height: 80px;" placeholder="Anything that would help us take care of you..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Anything else you want us to know?</label>
+      <div class="field-hint">This is your space. Use it however you want.</div>
+      <textarea class="field-textarea" name="anything_else" style="min-height: 100px;" placeholder="Optional — but we're listening."></textarea>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <p class="submit-note">
+      After you submit, a member of our team will review your application<br>
+      and reach out within 5 business days for a brief intake call.<br>
+      That's it. No pressure. Just a conversation.
+    </p>
+    <button type="submit" class="submit-btn">Submit Application</button>
+    <div class="submit-footer">
+      Moon Co · Kenshō 見性 · October 2026 · Application Only
+    </div>
+  </div>
+
+</form>
+
+<!-- ═══ BOTTOM QUOTE ═══ -->
+<div class="bottom-quote">
+  <div class="bottom-quote-seal"><span>月</span></div>
+  <p class="bottom-quote-text">
+    "It is darkest at the base of the lighthouse."<br>
+    The truth you're seeking is already where you stand.<br>
+    Kenshō is the moment you see it.
+  </p>
+</div>
+
+<script>
+document.getElementById('kensho-application').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.submit-btn');
+  btn.textContent = 'Application Received ✓';
+  btn.style.background = 'var(--gold)';
+  btn.style.color = 'var(--deep-black)';
+  btn.style.pointerEvents = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

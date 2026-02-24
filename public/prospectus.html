@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENSHŌ — Facilitator Prospectus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --parchment: #f5f0e8;
+  --gold: #b8924a;
+  --gold-dark: #8a6a30;
+  --rust: #8b4513;
+  --moss: #4a5d3a;
+  --slate: #5a5650;
+  --ash: #8a8480;
+  --deep-brown: #3a3530;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: var(--parchment);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(139,69,19,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(74,93,58,0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Header */
+.pros-header {
+  padding: 3rem 3.5rem 2rem;
+  border-bottom: 1px solid rgba(184,146,74,0.2);
+  position: relative;
+}
+
+.pros-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rust);
+  opacity: 0.7;
+  margin-bottom: 0.8rem;
+}
+
+.pros-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.pros-title-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+  letter-spacing: 0.4em;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.pros-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--slate);
+  margin-top: 0.8rem;
+}
+
+.pros-badge {
+  position: absolute;
+  top: 3rem;
+  right: 3.5rem;
+  width: 55px;
+  height: 55px;
+  border: 1.5px solid var(--gold-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.4;
+}
+
+.pros-badge span {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  color: var(--gold-dark);
+}
+
+/* Body */
+.pros-body {
+  padding: 2.5rem 3.5rem;
+}
+
+.pros-section-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(184,146,74,0.15);
+}
+
+.pros-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--deep-brown);
+  margin-bottom: 1.5rem;
+}
+
+.pros-text strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Details Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.detail-item {
+  padding: 1rem 1.2rem;
+  background: rgba(184,146,74,0.04);
+  border: 1px solid rgba(184,146,74,0.1);
+}
+
+.detail-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 0.4rem;
+}
+
+.detail-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.detail-note {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--ash);
+  margin-top: 0.2rem;
+}
+
+/* What We're Building */
+.build-list {
+  list-style: none;
+  margin: 1rem 0 2rem;
+}
+
+.build-list li {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--deep-brown);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(139,69,19,0.06);
+  display: flex;
+  gap: 0.8rem;
+  line-height: 1.6;
+}
+
+.build-list li::before {
+  content: '—';
+  color: var(--gold-dark);
+  flex-shrink: 0;
+}
+
+/* The Ask */
+.ask-section {
+  background: rgba(184,146,74,0.05);
+  border: 1px solid rgba(184,146,74,0.12);
+  padding: 2rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.ask-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: var(--gold-dark);
+}
+
+.ask-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.ask-options {
+  list-style: none;
+}
+
+.ask-options li {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--deep-brown);
+  padding: 0.5rem 0;
+  line-height: 1.6;
+  display: flex;
+  gap: 0.8rem;
+}
+
+.ask-options li strong {
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 100px;
+}
+
+/* Footer */
+.pros-footer {
+  padding: 2rem 3.5rem 3rem;
+  border-top: 1px solid rgba(184,146,74,0.15);
+  text-align: center;
+}
+
+.pros-footer-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--slate);
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 0 auto 1rem;
+}
+
+.pros-footer-cta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.pros-footer-contact {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  color: var(--ash);
+}
+
+.pros-footer-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ash);
+  opacity: 0.4;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .pros-header, .pros-body, .pros-footer {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+  .pros-badge {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="pros-header">
+    <div class="pros-eyebrow">Facilitator Prospectus · Confidential</div>
+    <h1 class="pros-title">
+      KENSHŌ
+      <span class="pros-title-jp">見 性</span>
+    </h1>
+    <p class="pros-subtitle">An invitation to co-create something that has never existed.</p>
+    <div class="pros-badge"><span>月</span></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="pros-body">
+
+    <!-- WHAT IS THIS -->
+    <div class="pros-section-title">What Is This</div>
+    <p class="pros-text">
+      <strong>Kenshō</strong> is Moon Co's flagship transformational experience — a curated passage through Japan that combines Moon Theory, sound healing, somatic therapy, Japanese spiritual practices, and the irreplaceable alchemy of being among people committed to doing the work. It is not a retreat. It is not a workshop. It is a five-phase journey that begins with an 8-week online course, peaks with a 7-day immersion across Tokyo, Hakone, and Kyoto, and continues with 90 days of integration after return.
+    </p>
+    <p class="pros-text">
+      The name comes from the Zen Buddhist concept of <strong>kenshō (見性)</strong> — seeing one's true nature. The first breakthrough. The crack in the armor that lets the light through. This is what we're building: a container powerful enough to produce that moment for every person in the room.
+    </p>
+
+    <!-- THE DETAILS -->
+    <div class="pros-section-title">The Details</div>
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="detail-label">When</div>
+        <div class="detail-value">October 2026</div>
+        <div class="detail-note">7-day recommended trip, 4 days core programming</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Where</div>
+        <div class="detail-value">Tokyo → Hakone → Kyoto</div>
+        <div class="detail-note">Curated venues: hotels, ryokans, machiya, temples</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Group Size</div>
+        <div class="detail-value">10–20 Guests</div>
+        <div class="detail-note">Application-only enrollment</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Ticket Price</div>
+        <div class="detail-value">$7,500 – $10,000</div>
+        <div class="detail-note">Includes programming, meals, experiences. Not flights/lodging.</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Revenue Target</div>
+        <div class="detail-value">$75K – $150K+</div>
+        <div class="detail-note">Moon Co's most profitable single event</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Year 1 Goal</div>
+        <div class="detail-value">Proof of Concept → Annual Tradition</div>
+        <div class="detail-note">Kenshō 2027 announced to alumni before public</div>
+      </div>
+    </div>
+
+    <!-- WHAT WE'RE BUILDING -->
+    <div class="pros-section-title">What We're Building Together</div>
+    <ul class="build-list">
+      <li>An 8-week pre-retreat online course (Moon Theory foundations, weekly group calls, weekly challenges, private community)</li>
+      <li>A physical welcome box shipped to every participant (workbook, journal, matcha, Japanese stationery, handwritten note)</li>
+      <li>7 days in Japan: curated cultural experiences, deep teaching sessions, sound healing ceremonies, vulnerability circles, hot seat coaching, kintsugi, calligraphy, tea ceremony, and a peak ceremony night in a 400-year-old temple garden</li>
+      <li>90 days of post-retreat integration (monthly calls, 1-on-1 coaching, alumni community, action plan accountability)</li>
+      <li>Professional content capture (photographer + videographer) for documentary-grade assets</li>
+      <li>A brand and experience that becomes annual and grows every year</li>
+    </ul>
+
+    <!-- CONFIRMED TEAM -->
+    <div class="pros-section-title">Confirmed Facilitation Team</div>
+    <p class="pros-text">
+      <strong>Rocco Nugent</strong> — Creative Director, Moon Co. Moon Theory architect. Primary facilitator, curriculum lead, 1-on-1 coaching.<br><br>
+      <strong>Russell Feingold</strong> — Sound healer, heart wisdom teacher. Co-facilitates ceremony nights. Crystal bowls, Tibetan bowls, voice medicine.<br><br>
+      <strong>Aubert Bastiat</strong> — Co-holder of the container. Teacher, community builder, shared audience activation. Confirmed to share, post, and co-hold space.<br><br>
+      <strong>Belle Nugent</strong> — On the ground. Family pillar. Cultural bridge.<br><br>
+      <strong>You.</strong> — This prospectus is in your hands because we believe your gift belongs in this room.
+    </p>
+
+    <!-- THE ASK -->
+    <div class="ask-section">
+      <div class="ask-title">The Invitation</div>
+      <p class="pros-text" style="margin-bottom: 1rem;">
+        We're not looking for speakers. We're looking for <strong>co-holders</strong> — people whose presence, teaching, and community amplify the container. Here's what collaboration can look like:
+      </p>
+      <ul class="ask-options">
+        <li><strong>Co-Facilitate</strong> Lead a session, ceremony, or workshop within the retreat programming. Your modality, our container.</li>
+        <li><strong>Amplify</strong> Share Kenshō with your community. Co-promote. Post. Talk about it. Bring your people into the room.</li>
+        <li><strong>Co-Hold</strong> Be present for the full retreat as a facilitator and support. Hold space alongside Rocco and Russell.</li>
+      </ul>
+      <p class="pros-text" style="margin-top: 1.2rem; margin-bottom: 0;">
+        <strong>Compensation is flexible and negotiated individually:</strong> revenue share on guests you bring, flat facilitator fee, complimentary attendance + travel covered, or a combination. We want this to work for everyone in the room. Let's talk about what makes sense for you.
+      </p>
+    </div>
+
+    <!-- WHY THIS IS DIFFERENT -->
+    <div class="pros-section-title">Why This Is Different</div>
+    <p class="pros-text">
+      Nobody is doing consciousness + sound healing + Japanese cultural immersion at this price point. Most Japan retreats are yoga-forward at $1K–$3K. Most high-ticket consciousness events are in Sedona or Costa Rica. The intersection is wide open. We're not competing with existing retreats — we're creating a category.
+    </p>
+    <p class="pros-text" style="margin-bottom: 0;">
+      And this is Year 1. The vision is an annual tradition that deepens every year — different cohorts, expanding locations, an alumni network that becomes one of the most powerful communities in the consciousness space. The people who build it with us from the beginning are the people who shape what it becomes.
+    </p>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="pros-footer">
+    <p class="pros-footer-quote">
+      "See who you are. Become the change."<br>
+      The lighthouse is lit. We're building the passage.<br>
+      Come hold the light with us.
+    </p>
+    <p class="pros-footer-cta">Ready to talk? Let's get on a call this week.</p>
+    <p class="pros-footer-contact">Rocco Nugent · Moon Co · @rocconugent</p>
+    <div class="pros-footer-meta">
+      Moon Co · Kenshō 見性 · Confidential · February 2026
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

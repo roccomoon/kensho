@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENSHŌ 見性 — Brand Bible</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --parchment: #f5f0e8;
+  --warm-cream: #ece5d8;
+  --gold: #b8924a;
+  --gold-light: #d4b06a;
+  --rust: #8b4513;
+  --moss: #4a5d3a;
+  --slate: #5a5650;
+  --ash: #8a8480;
+  --mist: #d4cfc6;
+  --deep-black: #0d0c0a;
+  --blood: #7a2e2e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--deep-black);
+  color: var(--parchment);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   HERO — THE OPENING
+   ═══════════════════════════════════════ */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(184,146,74,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(74,93,58,0.05) 0%, transparent 50%),
+    var(--deep-black);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8924a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+.hero-kanji {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(4rem, 12vw, 10rem);
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.15;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  letter-spacing: 0.3em;
+  user-select: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 2rem;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.6s forwards;
+}
+
+.hero-kanji-inline {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 0.4em;
+  display: block;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.9s forwards;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+}
+
+.hero-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 3rem auto 0;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.5s forwards;
+}
+
+/* ═══════════════════════════════════════
+   DOCUMENT TYPE BADGE
+   ═══════════════════════════════════════ */
+
+.doc-badge {
+  text-align: center;
+  padding: 4rem 2rem 2rem;
+}
+
+.doc-badge span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ash);
+  border: 1px solid rgba(184,146,74,0.2);
+  padding: 0.6rem 2rem;
+  display: inline-block;
+}
+
+/* ═══════════════════════════════════════
+   SECTION STRUCTURE
+   ═══════════════════════════════════════ */
+
+.section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.section-wide {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.section-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  color: var(--parchment);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.body-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--mist);
+}
+
+.body-text strong {
+  color: var(--parchment);
+  font-weight: 500;
+}
+
+.body-text + .body-text {
+  margin-top: 1.5rem;
+}
+
+/* ═══════════════════════════════════════
+   DIVIDERS
+   ═══════════════════════════════════════ */
+
+.divider {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.divider::before {
+  content: '◆';
+  font-size: 0.5rem;
+  color: var(--gold);
+  opacity: 0.4;
+}
+
+.divider-line {
+  max-width: 760px;
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(184,146,74,0.2), transparent);
+}
+
+/* ═══════════════════════════════════════
+   THE NAME SECTION
+   ═══════════════════════════════════════ */
+
+.name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 3rem;
+  margin-top: 2.5rem;
+}
+
+.name-grid-divider {
+  background: rgba(184,146,74,0.15);
+}
+
+.name-item-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.name-item-value {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--parchment);
+  margin-bottom: 0.5rem;
+}
+
+.name-item-meaning {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .name-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .name-grid-divider {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════
+   CALLOUT / QUOTE BLOCKS
+   ═══════════════════════════════════════ */
+
+.callout {
+  border-left: 2px solid var(--gold);
+  padding: 1.5rem 0 1.5rem 2rem;
+  margin: 2.5rem 0;
+}
+
+.callout-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--parchment);
+}
+
+.callout-attr {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 0.8rem;
+}
+
+/* ═══════════════════════════════════════
+   MISSION / VISION / PROMISE CARDS
+   ═══════════════════════════════════════ */
+
+.statement-card {
+  background: rgba(184,146,74,0.04);
+  border: 1px solid rgba(184,146,74,0.12);
+  padding: 3rem;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.statement-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.statement-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.statement-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--parchment);
+}
+
+/* ═══════════════════════════════════════
+   VALUES / PILLARS
+   ═══════════════════════════════════════ */
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 2.5rem;
+}
+
+.pillar {
+  background: rgba(184,146,74,0.03);
+  border: 1px solid rgba(184,146,74,0.08);
+  padding: 2.5rem;
+  transition: background 0.3s ease;
+}
+
+.pillar:hover {
+  background: rgba(184,146,74,0.07);
+}
+
+.pillar-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: 0.3;
+  margin-bottom: 1rem;
+}
+
+.pillar-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--gold-light);
+  margin-bottom: 0.3rem;
+}
+
+.pillar-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--parchment);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.pillar-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ash);
+}
+
+@media (max-width: 600px) {
+  .pillar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══════════════════════════════════════
+   JOURNEY PHASES
+   ═══════════════════════════════════════ */
+
+.journey-container {
+  margin-top: 3rem;
+}
+
+.phase {
+  display: grid;
+  grid-template-columns: 120px 1px 1fr;
+  gap: 0 2.5rem;
+  margin-bottom: 0;
+  min-height: auto;
+}
+
+.phase + .phase {
+  margin-top: 0;
+}
+
+.phase-marker {
+  text-align: right;
+  padding: 2.5rem 0;
+}
+
+.phase-marker-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.phase-marker-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.phase-line {
+  background: rgba(184,146,74,0.15);
+  position: relative;
+}
+
+.phase-line::before {
+  content: '';
+  position: absolute;
+  top: 2.8rem;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.phase-content {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid rgba(184,146,74,0.06);
+}
+
+.phase-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--parchment);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+
+.phase-timing {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.phase-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--mist);
+}
+
+.phase-items {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.phase-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ash);
+  background: rgba(184,146,74,0.06);
+  border: 1px solid rgba(184,146,74,0.1);
+  padding: 0.4rem 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .phase {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .phase-marker {
+    text-align: left;
+    padding: 1.5rem 0 0.5rem;
+  }
+  .phase-line {
+    display: none;
+  }
+  .phase-content {
+    padding: 0.5rem 0 2rem;
+  }
+}
+
+/* ═══════════════════════════════════════
+   MODALITIES
+   ═══════════════════════════════════════ */
+
+.modalities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 2.5rem;
+  background: rgba(184,146,74,0.08);
+}
+
+.modality {
+  background: var(--deep-black);
+  padding: 2rem;
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.modality:hover {
+  background: rgba(184,146,74,0.04);
+}
+
+.modality-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.8rem;
+  font-weight: 200;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 0.8rem;
+}
+
+.modality-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--parchment);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.modality-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--ash);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .modalities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ═══════════════════════════════════════
+   VOICE & TONE
+   ═══════════════════════════════════════ */
+
+.voice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.voice-col-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(184,146,74,0.15);
+}
+
+.voice-item {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--mist);
+  line-height: 1.6;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.voice-item-no {
+  color: var(--ash);
+  opacity: 0.6;
+  text-decoration: line-through;
+  text-decoration-color: rgba(184,146,74,0.3);
+}
+
+@media (max-width: 600px) {
+  .voice-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ═══════════════════════════════════════
+   CLOSING SEAL
+   ═══════════════════════════════════════ */
+
+.closing {
+  text-align: center;
+  padding: 6rem 2rem 8rem;
+}
+
+.closing-seal {
+  width: 80px;
+  height: 80px;
+  border: 1px solid rgba(184,146,74,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+}
+
+.closing-seal span {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.closing-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.closing-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(184,146,74,0.3);
+  margin-top: 3rem;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Print styles */
+@media print {
+  body { background: white; color: #1a1814; }
+  .hero { min-height: auto; padding: 4rem 2rem; }
+  .hero-kanji { display: none; }
+  .section, .section-wide { padding: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════ -->
+
+<header class="hero">
+  <div class="hero-kanji">見性</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Moon Co. Presents</div>
+    <h1 class="hero-title">KENSHŌ</h1>
+    <span class="hero-kanji-inline">見 性</span>
+    <p class="hero-subtitle">
+      Seeing your true nature.<br>
+      A passage through Japan. A return to yourself.
+    </p>
+  </div>
+  <div class="hero-line"></div>
+</header>
+
+<!-- DOCUMENT TYPE -->
+<div class="doc-badge">
+  <span>Brand Bible — Internal Document — February 2026</span>
+</div>
+
+<!-- ═══════════════════════════════════════
+     I. THE NAME
+     ═══════════════════════════════════════ -->
+
+<section class="section">
+  <span class="section-number">I</span>
+  <h2 class="section-title">The Name</h2>
+
+  <p class="body-text">
+    <strong>Kenshō</strong> (見性) is the Zen Buddhist term for the initial moment of awakening — the first time you see through the illusion and glimpse your true nature. It is not full enlightenment. It is the <em>crack</em>. The doorway. The instant the fog lifts and you recognize what was always there.
+  </p>
+  <p class="body-text">
+    The character 見 means <em>to see</em>. The character 性 means <em>nature</em> or <em>essence</em>. Together: <strong>to see one's essential nature</strong>. This is the entire premise of Moon Theory expressed in two characters that have existed for over a thousand years.
+  </p>
+
+  <div class="name-grid">
+    <div>
+      <div class="name-item-label">Character</div>
+      <div class="name-item-value">見</div>
+      <div class="name-item-meaning">Ken — to see, to perceive, to witness. Not with the eyes. With the whole being.</div>
+    </div>
+    <div class="name-grid-divider"></div>
+    <div>
+      <div class="name-item-label">Character</div>
+      <div class="name-item-value">性</div>
+      <div class="name-item-meaning">Shō — nature, essence, true character. The self beneath the self. What remains when everything borrowed falls away.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-text">"True kenshō means no kenshō. The Heart Sutra says, 'no attainment with nothing to attain.' When you are hungry, eat. When you see a hungry person, give him food. Only this."</div>
+    <div class="callout-attr">— Zen Master Seung Sahn</div>
+  </div>
+
+  <p class="body-text">
+    We chose this name because it does not describe a location. It describes what happens to the person. Kenshō can happen in Kyoto. It can happen in your kitchen. We build the container. The seeing does itself.
+  </p>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ═══════════════════════════════════════
+     II. MISSION · VISION · PROMISE
+     ═══════════════════════════════════════ -->
+
+<section class="section">
+  <span class="section-number">II</span>
+  <h2 class="section-title">Mission, Vision, <em>Promise</em></h2>
+
+  <div class="statement-card">
+    <div class="statement-label">Mission</div>
+    <div class="statement-text">
+      To activate lighthouses for humanity — by creating transformational passages that dissolve the illusion of who you think you are and reveal who you've always been.
+    </div>
+  </div>
+
+  <div class="statement-card">
+    <div class="statement-label">Vision</div>
+    <div class="statement-text">
+      A global community of awakened individuals who have passed through the Kenshō journey and now live as embodiments of the change they wish to see — lit from within, anchored in truth, missing out on nothing.
+    </div>
+  </div>
+
+  <div class="statement-card">
+    <div class="statement-label">The Promise</div>
+    <div class="statement-text">
+      You will arrive carrying the weight of who you've been told to be. You will leave knowing who you are. Not because we gave you something new — but because we helped you see what was already there.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     III. PHILOSOPHY
+     ═══════════════════════════════════════ -->
+
+<section class="section">
+  <span class="section-number">III</span>
+  <h2 class="section-title">Philosophy</h2>
+
+  <p class="body-text">
+    Kenshō is built on a singular belief: <strong>you already know who you are</strong>. The problem was never a lack of information, strategy, or motivation. The problem is noise. Accumulated identity. The armor you built to survive that now prevents you from living.
+  </p>
+  <p class="body-text">
+    Moon Theory teaches that <strong>where attention goes, energy flows</strong>. Most people's attention is captured by fear — specifically, the fear of missing out. FOMO is not a social media problem. It is an identity crisis. When you don't know who you are, everything feels urgent and nothing feels enough.
+  </p>
+  <p class="body-text">
+    The Japanese traditions we draw from have been teaching this for centuries. Zazen strips away thought to reveal awareness. The tea ceremony makes presence physical. The samurai path (bushidō) demands that you die to the false self daily. Kintsugi turns brokenness into beauty with gold. Wabi-sabi finds perfection in impermanence.
+  </p>
+  <p class="body-text">
+    Kenshō is the meeting point — <strong>Moon Theory and Japanese wisdom converging in the land where these practices were born</strong>. It is not tourism. It is not self-help. It is a passage through the ancient into the eternal, using every tool available: yoga, somatics, psychology, Christ consciousness, Buddha practices, sound healing, ceremony, silence, and the irreplaceable alchemy of being among people who are doing the work alongside you.
+  </p>
+
+  <div class="callout">
+    <div class="callout-text">Tōdai moto kurashi — "It is darkest at the base of the lighthouse."</div>
+    <div class="callout-attr">— Japanese Proverb</div>
+  </div>
+
+  <p class="body-text">
+    The truth you're seeking is already where you stand. You just can't see it because you're too close. Kenshō creates the distance. Japan provides the mirror. Your own nature does the rest.
+  </p>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ═══════════════════════════════════════
+     IV. THE FOUR PILLARS
+     ═══════════════════════════════════════ -->
+
+<section class="section-wide">
+  <span class="section-number">IV</span>
+  <h2 class="section-title">The Four Pillars</h2>
+
+  <p class="body-text" style="max-width: 760px;">
+    Every element of Kenshō — from the pre-work curriculum to the temple ceremonies to the integration calls — serves one of four pillars. These are not themes for individual days. They are concurrent layers that deepen across the entire journey.
+  </p>
+
+  <div class="pillar-grid">
+    <div class="pillar">
+      <div class="pillar-number">一</div>
+      <div class="pillar-jp">見る — Miru</div>
+      <div class="pillar-name">See</div>
+      <div class="pillar-desc">See the truth of who you are. Dissolve the false identity. Recognize the patterns, stories, and inherited beliefs that have been running your life on autopilot. Moon Theory foundations. Shadow work. The mirror.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-number">二</div>
+      <div class="pillar-jp">清める — Kiyomeru</div>
+      <div class="pillar-name">Purify</div>
+      <div class="pillar-desc">Release what no longer serves. Somatics. Breathwork. Sound ceremony. Physical purification through onsen, movement, and silence. Emotional purification through vulnerability, forgiveness, and truth-telling. The fire.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-number">三</div>
+      <div class="pillar-jp">錨を下ろす — Ikari wo orosu</div>
+      <div class="pillar-name">Anchor</div>
+      <div class="pillar-desc">Anchor the new identity. Ritual. Ceremony. Kintsugi. The workbook practices that become daily architecture. Where attention goes, energy flows — now you choose where it goes. Build your lighthouse from the inside. The gold.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-number">四</div>
+      <div class="pillar-jp">成る — Naru</div>
+      <div class="pillar-name">Become</div>
+      <div class="pillar-desc">Become the change you wish to see. Integration. The 90-day plan. Re-entry into your real life with new eyes. Not retreat from the world — return to it, transformed. The embodiment. The lighthouse, lit.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     V. THE KENSHŌ JOURNEY
+     ═══════════════════════════════════════ -->
+
+<section class="section-wide">
+  <span class="section-number">V</span>
+  <h2 class="section-title">The Kenshō <em>Journey</em></h2>
+
+  <p class="body-text" style="max-width: 760px; margin-bottom: 1rem;">
+    Kenshō is not a four-day event with flights on either end. It is a <strong>five-phase transformational journey</strong> that begins weeks before you land in Japan and continues months after you return home. The passage has no shortcuts. Each phase prepares you for the next.
+  </p>
+
+  <div class="journey-container">
+
+    <!-- Phase 1 -->
+    <div class="phase">
+      <div class="phase-marker">
+        <span class="phase-marker-jp">門</span>
+        <span class="phase-marker-label">The Gate</span>
+      </div>
+      <div class="phase-line"></div>
+      <div class="phase-content">
+        <div class="phase-title">Phase 1 — The Application</div>
+        <div class="phase-timing">6+ Months Before</div>
+        <div class="phase-desc">
+          Kenshō is not open enrollment. You apply. A short application with filtering questions ensures alignment and commitment. An intake call with the team (15 minutes) establishes fit, answers questions, and gauges readiness. You are either accepted, waitlisted, or gently redirected. The gate exists because the container only works when every person in the room has chosen to be there — and been chosen to be there.
+        </div>
+        <div class="phase-items">
+          <span class="phase-tag">Application Form</span>
+          <span class="phase-tag">Intake Call</span>
+          <span class="phase-tag">Acceptance / Waitlist</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase">
+      <div class="phase-marker">
+        <span class="phase-marker-jp">備</span>
+        <span class="phase-marker-label">Preparation</span>
+      </div>
+      <div class="phase-line"></div>
+      <div class="phase-content">
+        <div class="phase-title">Phase 2 — The Preparation</div>
+        <div class="phase-timing">8 Weeks Before Japan</div>
+        <div class="phase-desc">
+          This is the online course. The inner work begins long before the plane lands. Four to six video modules deliver Moon Theory foundations: identity architecture, attention economy, FOMO dissolution, the lighthouse framework. Weekly group calls on Zoom build the cohort — you meet the people you'll be sitting in ceremony with. Weekly challenges (one per week, escalating in depth) build the muscle. A private community channel keeps the conversation alive between calls. The Kenshō Workbook ships to your door — a physical box with the workbook, a journal, matcha, Japanese stationery, and a handwritten note. By the time you arrive in Tokyo, you have done eight weeks of inner work. You know the language. You know the people. You are ready for the passage.
+        </div>
+        <div class="phase-items">
+          <span class="phase-tag">Video Modules</span>
+          <span class="phase-tag">Weekly Group Calls</span>
+          <span class="phase-tag">Weekly Challenges</span>
+          <span class="phase-tag">Private Community</span>
+          <span class="phase-tag">Welcome Box</span>
+          <span class="phase-tag">The Kenshō Workbook</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase">
+      <div class="phase-marker">
+        <span class="phase-marker-jp">道</span>
+        <span class="phase-marker-label">The Path</span>
+      </div>
+      <div class="phase-line"></div>
+      <div class="phase-content">
+        <div class="phase-title">Phase 3 — The Passage</div>
+        <div class="phase-timing">October 2026 · Tokyo → Hakone → Kyoto</div>
+        <div class="phase-desc">
+          The physical journey through Japan. You land in Tokyo — the future, the electric, the overwhelming. Then Hakone — the mountains, the stillness, the hot springs, the first encounter with silence. Then Kyoto — the ancient, the sacred, the passage itself. Four days of core programming nested inside a recommended seven-day trip. Moon Theory sessions. Sound healing ceremonies with Russell Feingold. Zazen at Shunkoin Temple. Calligraphy. Kintsugi. Tea ceremony. Kaiseki dinners. Vulnerability circles. Hot seats. Fushimi Inari at sunrise. The peak ceremony night — fire, sound, temple gardens illuminated by candlelight. Every experience curated. Every gap intentional. This is where eight weeks of preparation meets a thousand years of wisdom.
+        </div>
+        <div class="phase-items">
+          <span class="phase-tag">Tokyo Landing</span>
+          <span class="phase-tag">Hakone Mountains</span>
+          <span class="phase-tag">Kyoto Core Program</span>
+          <span class="phase-tag">Moon Theory Sessions</span>
+          <span class="phase-tag">Sound Ceremonies</span>
+          <span class="phase-tag">Zazen · Tea · Kintsugi</span>
+          <span class="phase-tag">Peak Ceremony Night</span>
+          <span class="phase-tag">1-on-1 Coaching</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase">
+      <div class="phase-marker">
+        <span class="phase-marker-jp">帰</span>
+        <span class="phase-marker-label">Return</span>
+      </div>
+      <div class="phase-line"></div>
+      <div class="phase-content">
+        <div class="phase-title">Phase 4 — The Integration</div>
+        <div class="phase-timing">90 Days After Return</div>
+        <div class="phase-desc">
+          This is where most retreats fail and where Kenshō wins. The passage doesn't end when you board the flight home. Three monthly group integration calls keep the container alive. A 1-on-1 coaching session with Rocco (scheduled within 30 days of return) anchors personal breakthroughs. The 90-day action plan you built during the retreat gets reviewed, refined, and held accountable. The private alumni channel stays open. The work continues because the work is the life.
+        </div>
+        <div class="phase-items">
+          <span class="phase-tag">Monthly Group Calls</span>
+          <span class="phase-tag">1-on-1 Coaching</span>
+          <span class="phase-tag">90-Day Action Plan</span>
+          <span class="phase-tag">Alumni Community</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase">
+      <div class="phase-marker">
+        <span class="phase-marker-jp">灯</span>
+        <span class="phase-marker-label">The Light</span>
+      </div>
+      <div class="phase-line"></div>
+      <div class="phase-content">
+        <div class="phase-title">Phase 5 — The Lighthouse</div>
+        <div class="phase-timing">Ongoing · Forever</div>
+        <div class="phase-desc">
+          Kenshō graduates become the community. First access to Kenshō 2027 before it goes public. Referral pathways. Pipeline to Moon Co Dojo (ongoing coaching at $2,500–$10,000/month). Some may become facilitators, guest speakers, or co-creators of future retreats. The lighthouse, once lit, stays lit — and lights others.
+        </div>
+        <div class="phase-items">
+          <span class="phase-tag">Alumni Network</span>
+          <span class="phase-tag">Early Access</span>
+          <span class="phase-tag">Dojo Pipeline</span>
+          <span class="phase-tag">Facilitator Path</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ═══════════════════════════════════════
+     VI. MODALITIES
+     ═══════════════════════════════════════ -->
+
+<section class="section-wide">
+  <span class="section-number">VI</span>
+  <h2 class="section-title">The Modalities</h2>
+
+  <p class="body-text" style="max-width: 760px;">
+    Kenshō draws from multiple wisdom traditions, unified under one framework. Each modality is a doorway into the same truth — there are no competing philosophies, only converging paths.
+  </p>
+
+  <div class="modalities-grid">
+    <div class="modality">
+      <div class="modality-jp">月</div>
+      <div class="modality-name">Moon Theory</div>
+      <div class="modality-sub">Identity architecture · FOMO dissolution · Attention as currency</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">座</div>
+      <div class="modality-name">Zazen</div>
+      <div class="modality-sub">Seated meditation · Stillness · Direct seeing</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">音</div>
+      <div class="modality-name">Sound Healing</div>
+      <div class="modality-sub">Crystal bowls · Tibetan bowls · Voice medicine · Ceremony</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">瑜</div>
+      <div class="modality-name">Yoga & Somatics</div>
+      <div class="modality-sub">Body as teacher · Nervous system regulation · Embodiment</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">心</div>
+      <div class="modality-name">Psychology</div>
+      <div class="modality-sub">Shadow work · Parts work · Somatic therapy · Integration</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">道</div>
+      <div class="modality-name">Bushidō</div>
+      <div class="modality-sub">The warrior path · Discipline · Honor · Daily death of the false self</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">金</div>
+      <div class="modality-name">Kintsugi</div>
+      <div class="modality-sub">Brokenness repaired with gold · Scars as proof of survival</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">書</div>
+      <div class="modality-name">Calligraphy & Craft</div>
+      <div class="modality-sub">Woodblock · Brushwork · Presence through making</div>
+    </div>
+    <div class="modality">
+      <div class="modality-jp">光</div>
+      <div class="modality-name">Christ & Buddha Consciousness</div>
+      <div class="modality-sub">Universal light · Non-dual awareness · Love as foundation</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     VII. VOICE & TONE
+     ═══════════════════════════════════════ -->
+
+<section class="section">
+  <span class="section-number">VII</span>
+  <h2 class="section-title">Voice & <em>Tone</em></h2>
+
+  <p class="body-text">
+    Kenshō speaks from a place of earned authority and genuine warmth. It is not performatively spiritual. It is not corporate wellness. It is the voice of someone who has done the work and is inviting you to do it too — with zero judgment and complete confidence that you can.
+  </p>
+
+  <div class="voice-grid">
+    <div>
+      <div class="voice-col-title">Kenshō Sounds Like</div>
+      <div class="voice-item">Direct. Warm. No filler.</div>
+      <div class="voice-item">Ancient wisdom, modern language.</div>
+      <div class="voice-item">Confident without arrogance.</div>
+      <div class="voice-item">Poetic when it matters, practical when it counts.</div>
+      <div class="voice-item">The friend who tells you the truth you needed to hear.</div>
+      <div class="voice-item">"You already know. Let's help you remember."</div>
+      <div class="voice-item">"This isn't about finding yourself. It's about seeing yourself."</div>
+    </div>
+    <div>
+      <div class="voice-col-title">Kenshō Never Sounds Like</div>
+      <div class="voice-item voice-item-no">Guru energy. Pedestal language.</div>
+      <div class="voice-item voice-item-no">Corporate retreat buzzwords.</div>
+      <div class="voice-item voice-item-no">"Unlock your potential" or "level up."</div>
+      <div class="voice-item voice-item-no">Instagram spiritual bypassing.</div>
+      <div class="voice-item voice-item-no">Scarcity marketing or manufactured urgency.</div>
+      <div class="voice-item voice-item-no">"Exclusive" for exclusivity's sake.</div>
+      <div class="voice-item voice-item-no">Anything that could be on a poster in a dentist's office.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ═══════════════════════════════════════
+     VIII. THE TEAM
+     ═══════════════════════════════════════ -->
+
+<section class="section">
+  <span class="section-number">VIII</span>
+  <h2 class="section-title">The <em>Facilitation</em></h2>
+
+  <p class="body-text">
+    Kenshō is not a solo act. It is a shared container held by a carefully chosen ensemble of facilitators whose gifts are complementary, not competitive.
+  </p>
+
+  <div class="callout">
+    <div class="callout-text">The roster IS the product. Nobody pays $8,500 for content — they pay for the humans holding the space and the humans sitting beside them.</div>
+  </div>
+
+  <p class="body-text">
+    <strong>Rocco Nugent</strong> — Creative Director, Moon Theory architect, primary facilitator. Holds the vision, leads the curriculum, conducts the 1-on-1 coaching and hot seats.
+  </p>
+  <p class="body-text">
+    <strong>Russell Feingold</strong> — Sound healer, heart wisdom teacher. Co-facilitates ceremony nights. Crystal bowls, Tibetan bowls, voice medicine. The sonic architect of the passage.
+  </p>
+  <p class="body-text">
+    <strong>Aubert Bastiat</strong> — Co-holder of the container. Teacher, community builder, bridge to broader consciousness networks. Shared audience, shared platform, shared commitment to the work.
+  </p>
+  <p class="body-text">
+    <strong>Additional facilitators</strong> — Will Dupree, Gianna Purcell, and others to be confirmed based on alignment, availability, and what the specific cohort needs.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     IX. BRAND ARCHITECTURE
+     ═══════════════════════════════════════ -->
+
+<section class="section">
+  <span class="section-number">IX</span>
+  <h2 class="section-title">Brand <em>Architecture</em></h2>
+
+  <p class="body-text">
+    Kenshō lives within Moon Co but operates as its own distinct brand experience. The relationship:
+  </p>
+  <p class="body-text">
+    <strong>Moon Co</strong> is the studio. <strong>Kenshō</strong> is the flagship experience. <strong>Moon Theory</strong> is the curriculum that runs through both. <strong>The Dojo</strong> is the ongoing coaching container that Kenshō graduates feed into.
+  </p>
+  <p class="body-text">
+    Naming convention: <strong>Moon Co presents: KENSHŌ — Japan 2026</strong>. Future iterations carry the same name with new locations or years: Kenshō — Kyoto 2027. Kenshō — Oaxaca 2028. The name travels because the transformation is universal.
+  </p>
+  <p class="body-text">
+    Visual identity: Japanese-inflected minimalism. Ink and gold. Negative space. The kanji 見性 as a seal mark. Cormorant Garamond and Noto Serif JP as primary typefaces. The color palette of this document IS the Kenshō palette — parchment, ink, gold, moss, rust, ash.
+  </p>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ═══════════════════════════════════════
+     X. THE TAGLINES
+     ═══════════════════════════════════════ -->
+
+<section class="section">
+  <span class="section-number">X</span>
+  <h2 class="section-title">Taglines & <em>Language</em></h2>
+
+  <p class="body-text" style="margin-bottom: 2rem;">
+    These are the lines that carry the brand. Use them in decks, on the site, in social, in conversation. Choose based on context.
+  </p>
+
+  <div class="callout">
+    <div class="callout-text">See who you are. Become the change.</div>
+    <div class="callout-attr">Primary Tagline</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-text">A passage through Japan. A return to yourself.</div>
+    <div class="callout-attr">Secondary Tagline</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-text">Where attention goes, energy flows.</div>
+    <div class="callout-attr">Moon Theory Anchor Line</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-text">Miss nothing. Be everything.</div>
+    <div class="callout-attr">FOMO Dissolution Line</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-text">The truth you're seeking is already where you stand.</div>
+    <div class="callout-attr">Tōdai Proverb Adaptation</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-text">Not a retreat from the world. A return to it — transformed.</div>
+    <div class="callout-attr">Positioning Line</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CLOSING SEAL
+     ═══════════════════════════════════════ -->
+
+<footer class="closing">
+  <div class="closing-seal">
+    <span>月</span>
+  </div>
+  <p class="closing-text">
+    This document is the foundation.<br>
+    Everything we build — the deck, the site, the curriculum,<br>
+    the workbook, the welcome box, the ceremony —<br>
+    flows from what is written here.<br><br>
+    The lighthouse is lit. Now we build the passage.
+  </p>
+  <div class="closing-meta">
+    Moon Co · Kenshō · 見性 · February 2026<br>
+    Internal Document — Do Not Distribute
+  </div>
+</footer>
+
+</body>
+</html>

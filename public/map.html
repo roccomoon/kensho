@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENSHŌ 見性 — The Journey Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --parchment: #f0e8d8;
+  --cream: #e8dece;
+  --gold: #b8924a;
+  --gold-light: #d4b06a;
+  --gold-dark: #8a6a30;
+  --rust: #8b4513;
+  --rust-light: #a65d2e;
+  --moss: #4a5d3a;
+  --moss-light: #6a7d5a;
+  --slate: #5a5650;
+  --ash: #8a8480;
+  --water: #7a8e8a;
+  --water-light: #9aaea8;
+  --mountain: #6a6058;
+  --deep-brown: #3a3530;
+  --blood: #7a2e2e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   THE MAP CONTAINER
+   ═══════════════════════════════════════ */
+
+.map-wrapper {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.map-frame {
+  position: relative;
+  background: var(--parchment);
+  border: 3px solid var(--gold-dark);
+  box-shadow:
+    0 0 0 1px var(--cream),
+    0 0 0 5px var(--deep-brown),
+    0 0 0 6px var(--gold-dark),
+    0 20px 60px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+/* Aged paper texture */
+.map-frame::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(139,69,19,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(74,93,58,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(184,146,74,0.04) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Aged edges */
+.map-frame::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at top left, rgba(139,69,19,0.12) 0%, transparent 30%),
+    radial-gradient(ellipse at bottom right, rgba(139,69,19,0.15) 0%, transparent 30%),
+    radial-gradient(ellipse at top right, rgba(139,69,19,0.08) 0%, transparent 25%),
+    radial-gradient(ellipse at bottom left, rgba(139,69,19,0.1) 0%, transparent 25%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════
+   MAP HEADER / CARTOUCHE
+   ═══════════════════════════════════════ */
+
+.map-header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 3rem 2rem 1.5rem;
+}
+
+.map-header-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--rust);
+  opacity: 0.7;
+  margin-bottom: 0.8rem;
+}
+
+.map-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.map-title-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  color: var(--gold-dark);
+  letter-spacing: 0.5em;
+  display: block;
+  margin-top: 0.4rem;
+}
+
+.map-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--slate);
+  margin-top: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.map-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 0.6rem;
+}
+
+/* Decorative line under header */
+.header-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.header-ornament-line {
+  width: 80px;
+  height: 1px;
+  background: var(--gold-dark);
+  opacity: 0.3;
+}
+
+.header-ornament-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-dark);
+  transform: rotate(45deg);
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════
+   FIVE PHASES LEGEND (top)
+   ═══════════════════════════════════════ */
+
+.phases-legend {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 1.5rem 2rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.phase-legend-item {
+  flex: 1;
+  text-align: center;
+  padding: 0.8rem 0.5rem;
+  position: relative;
+}
+
+.phase-legend-item::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--gold-dark);
+  opacity: 0.15;
+}
+
+.phase-legend-item:last-child::after {
+  display: none;
+}
+
+.phase-legend-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+  opacity: 0.6;
+  margin-bottom: 0.3rem;
+}
+
+.phase-legend-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.phase-legend-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--slate);
+}
+
+/* ═══════════════════════════════════════
+   THE MAP BODY — SVG LANDSCAPE
+   ═══════════════════════════════════════ */
+
+.map-body {
+  position: relative;
+  z-index: 3;
+  padding: 0 2rem;
+}
+
+.map-svg-container {
+  width: 100%;
+  position: relative;
+}
+
+.map-svg-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ═══════════════════════════════════════
+   LOCATION CARDS
+   ═══════════════════════════════════════ */
+
+.locations-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  padding: 0 1.5rem;
+}
+
+.location-card {
+  padding: 2rem 1.5rem;
+  position: relative;
+  border-top: 2px solid var(--gold-dark);
+}
+
+.location-card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--parchment);
+  border: 2px solid var(--gold-dark);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.location-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  color: var(--rust);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+
+.location-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2rem;
+  font-weight: 200;
+  color: var(--gold-dark);
+  opacity: 0.4;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.location-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+
+.location-meaning {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--slate);
+  margin-bottom: 1.2rem;
+}
+
+.location-pillar {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(139,69,19,0.15);
+}
+
+.location-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--deep-brown);
+  margin-bottom: 1.2rem;
+}
+
+.experience-list {
+  list-style: none;
+}
+
+.experience-list li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  color: var(--slate);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(139,69,19,0.06);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+.experience-list li::before {
+  content: '◆';
+  font-size: 0.35rem;
+  color: var(--gold-dark);
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+}
+
+.experience-list li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .locations-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .phases-legend {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .phase-legend-item::after {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════
+   THE PATH ILLUSTRATION
+   ═══════════════════════════════════════ */
+
+.path-section {
+  position: relative;
+  z-index: 3;
+  padding: 2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.path-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.path-node-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(240,232,216,0.8);
+  position: relative;
+}
+
+.path-node-circle-inner {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+}
+
+.path-node-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.path-node-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 0.2rem;
+}
+
+.path-connector {
+  flex: 1;
+  height: 2px;
+  position: relative;
+  margin: 0 -0.5rem;
+  margin-bottom: 2rem;
+}
+
+.path-connector-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold-dark);
+  opacity: 0.3;
+}
+
+.path-connector-dots {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-image: radial-gradient(circle, var(--gold-dark) 1px, transparent 1px);
+  background-size: 12px 5px;
+  background-repeat: repeat-x;
+  opacity: 0.25;
+}
+
+.path-connector-label {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.65rem;
+  font-style: italic;
+  color: var(--ash);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .path-section {
+    flex-direction: column;
+    gap: 0;
+    padding: 2rem 2rem;
+  }
+  .path-connector {
+    width: 1px;
+    height: 40px;
+    flex: none;
+    margin: 0;
+    margin-right: 2rem;
+  }
+  .path-connector-line {
+    width: 1px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+  }
+  .path-connector-dots {
+    display: none;
+  }
+  .path-connector-label {
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+  }
+}
+
+/* ═══════════════════════════════════════
+   TOPOGRAPHIC MOUNTAIN ILLUSTRATION
+   ═══════════════════════════════════════ */
+
+.topo-section {
+  position: relative;
+  z-index: 3;
+  padding: 0 2rem;
+  margin-top: 0;
+}
+
+.topo-illustration {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hand-drawn style mountain ranges using CSS */
+.mountain-range {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.mountain-layer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.mountain-layer-1 {
+  height: 180px;
+  background:
+    polygon(0% 100%, 5% 60%, 10% 70%, 15% 40%, 20% 55%, 25% 30%, 30% 45%, 33% 20%, 37% 35%, 40% 50%, 45% 35%, 48% 15%, 52% 25%, 55% 40%, 58% 30%, 62% 10%, 65% 25%, 68% 35%, 72% 20%, 75% 40%, 78% 30%, 82% 45%, 85% 25%, 88% 40%, 92% 55%, 95% 35%, 98% 50%, 100% 100%);
+  clip-path: polygon(0% 100%, 5% 60%, 10% 70%, 15% 40%, 20% 55%, 25% 30%, 30% 45%, 33% 20%, 37% 35%, 40% 50%, 45% 35%, 48% 15%, 52% 25%, 55% 40%, 58% 30%, 62% 10%, 65% 25%, 68% 35%, 72% 20%, 75% 40%, 78% 30%, 82% 45%, 85% 25%, 88% 40%, 92% 55%, 95% 35%, 98% 50%, 100% 100%);
+  background: linear-gradient(to bottom, var(--mountain) 0%, rgba(106,96,88,0.3) 100%);
+  opacity: 0.12;
+}
+
+.mountain-layer-2 {
+  height: 140px;
+  clip-path: polygon(0% 100%, 3% 70%, 8% 55%, 13% 65%, 18% 45%, 23% 55%, 28% 35%, 33% 50%, 38% 40%, 43% 55%, 48% 30%, 53% 45%, 58% 35%, 63% 50%, 68% 40%, 73% 55%, 78% 45%, 83% 60%, 88% 50%, 93% 65%, 98% 55%, 100% 100%);
+  background: linear-gradient(to bottom, var(--moss) 0%, rgba(74,93,58,0.2) 100%);
+  opacity: 0.08;
+}
+
+.mountain-layer-3 {
+  height: 100px;
+  clip-path: polygon(0% 100%, 5% 75%, 12% 60%, 18% 70%, 25% 55%, 32% 65%, 38% 50%, 45% 60%, 52% 45%, 58% 55%, 65% 50%, 72% 60%, 78% 55%, 85% 65%, 92% 55%, 100% 100%);
+  background: linear-gradient(to bottom, var(--water) 0%, rgba(122,142,138,0.15) 100%);
+  opacity: 0.06;
+}
+
+/* Torii gate markers */
+.torii-marker {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ═══════════════════════════════════════
+   BEFORE & AFTER SECTION
+   ═══════════════════════════════════════ */
+
+.transformation-section {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  padding: 2rem 2.5rem 3rem;
+  margin-top: 1rem;
+}
+
+.transform-col {
+  padding: 2rem;
+}
+
+.transform-divider {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold-dark), transparent);
+  opacity: 0.3;
+  position: relative;
+}
+
+.transform-divider::before {
+  content: '⟶';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  color: var(--gold-dark);
+  background: var(--parchment);
+  padding: 0.5rem;
+  opacity: 0.6;
+}
+
+.transform-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1.5rem;
+}
+
+.transform-item {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--deep-brown);
+  line-height: 1.6;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(139,69,19,0.06);
+}
+
+.transform-item-fade {
+  color: var(--ash);
+  text-decoration: line-through;
+  text-decoration-color: rgba(184,146,74,0.3);
+}
+
+@media (max-width: 768px) {
+  .transformation-section {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.5rem;
+  }
+  .transform-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+  }
+  .transform-divider::before {
+    content: '⟱';
+  }
+}
+
+/* ═══════════════════════════════════════
+   MAP FOOTER / COLOPHON
+   ═══════════════════════════════════════ */
+
+.map-footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 2rem 2rem 3rem;
+  border-top: 1px solid rgba(184,146,74,0.15);
+}
+
+.map-seal {
+  width: 60px;
+  height: 60px;
+  border: 1.5px solid var(--gold-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  opacity: 0.6;
+}
+
+.map-seal span {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+}
+
+.map-footer-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--slate);
+  line-height: 1.8;
+  max-width: 450px;
+  margin: 0 auto 1.5rem;
+}
+
+.map-footer-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ash);
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════
+   COMPASS ROSE
+   ═══════════════════════════════════════ */
+
+.compass {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  z-index: 4;
+  opacity: 0.2;
+}
+
+.compass svg {
+  width: 60px;
+  height: 60px;
+}
+
+/* ═══════════════════════════════════════
+   SIDE ANNOTATIONS (scroll-like)
+   ═══════════════════════════════════════ */
+
+.side-annotation-left {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.7rem;
+  font-weight: 200;
+  color: var(--gold-dark);
+  opacity: 0.12;
+  letter-spacing: 1em;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.side-annotation-right {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.65rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--rust);
+  opacity: 0.12;
+  letter-spacing: 0.5em;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+@media (max-width: 768px) {
+  .side-annotation-left,
+  .side-annotation-right,
+  .compass {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="map-wrapper">
+  <div class="map-frame">
+
+    <!-- Side annotations -->
+    <div class="side-annotation-left">見性の道 · 月の会社</div>
+    <div class="side-annotation-right">WHERE ATTENTION GOES ENERGY FLOWS</div>
+
+    <!-- Compass rose -->
+    <div class="compass">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" stroke="#8a6a30" stroke-width="0.5" opacity="0.5"/>
+        <line x1="30" y1="2" x2="30" y2="58" stroke="#8a6a30" stroke-width="0.3" opacity="0.3"/>
+        <line x1="2" y1="30" x2="58" y2="30" stroke="#8a6a30" stroke-width="0.3" opacity="0.3"/>
+        <polygon points="30,4 28,16 30,13 32,16" fill="#8a6a30" opacity="0.6"/>
+        <text x="30" y="12" text-anchor="middle" font-family="DM Sans" font-size="4" fill="#8a6a30" letter-spacing="1">N</text>
+      </svg>
+    </div>
+
+    <!-- ═══ HEADER / CARTOUCHE ═══ -->
+    <div class="map-header">
+      <div class="map-header-eyebrow">Moon Co. Presents</div>
+      <h1 class="map-title">
+        KENSHŌ
+        <span class="map-title-jp">見 性 の 道</span>
+      </h1>
+      <p class="map-subtitle">The Passage — Tokyo · Hakone · Kyoto</p>
+      <p class="map-date">October 2026 · The Path of Seeing One's True Nature</p>
+      <div class="header-ornament">
+        <div class="header-ornament-line"></div>
+        <div class="header-ornament-diamond"></div>
+        <div class="header-ornament-line"></div>
+      </div>
+    </div>
+
+    <!-- ═══ FIVE PHASES LEGEND ═══ -->
+    <div class="phases-legend">
+      <div class="phase-legend-item">
+        <div class="phase-legend-jp">門</div>
+        <div class="phase-legend-name">The Gate</div>
+        <div class="phase-legend-sub">Application</div>
+      </div>
+      <div class="phase-legend-item">
+        <div class="phase-legend-jp">備</div>
+        <div class="phase-legend-name">Preparation</div>
+        <div class="phase-legend-sub">8-Week Course</div>
+      </div>
+      <div class="phase-legend-item">
+        <div class="phase-legend-jp">道</div>
+        <div class="phase-legend-name">The Passage</div>
+        <div class="phase-legend-sub">Japan · 7 Days</div>
+      </div>
+      <div class="phase-legend-item">
+        <div class="phase-legend-jp">帰</div>
+        <div class="phase-legend-name">Return</div>
+        <div class="phase-legend-sub">90-Day Integration</div>
+      </div>
+      <div class="phase-legend-item">
+        <div class="phase-legend-jp">灯</div>
+        <div class="phase-legend-name">The Light</div>
+        <div class="phase-legend-sub">Alumni · Forever</div>
+      </div>
+    </div>
+
+    <!-- ═══ THE PATH ILLUSTRATION ═══ -->
+    <div class="path-section">
+      <div class="path-node">
+        <div class="path-node-circle">
+          <span class="path-node-circle-inner">東</span>
+        </div>
+        <div class="path-node-label">Tokyo</div>
+        <div class="path-node-sub">The Arrival</div>
+      </div>
+
+      <div class="path-connector">
+        <div class="path-connector-line"></div>
+        <div class="path-connector-dots"></div>
+        <div class="path-connector-label">Shinkansen · 40 min</div>
+      </div>
+
+      <div class="path-node">
+        <div class="path-node-circle">
+          <span class="path-node-circle-inner">箱</span>
+        </div>
+        <div class="path-node-label">Hakone</div>
+        <div class="path-node-sub">The Stillness</div>
+      </div>
+
+      <div class="path-connector">
+        <div class="path-connector-line"></div>
+        <div class="path-connector-dots"></div>
+        <div class="path-connector-label">Shinkansen · 2 hrs</div>
+      </div>
+
+      <div class="path-node">
+        <div class="path-node-circle">
+          <span class="path-node-circle-inner">京</span>
+        </div>
+        <div class="path-node-label">Kyoto</div>
+        <div class="path-node-sub">The Passage</div>
+      </div>
+    </div>
+
+    <!-- ═══ TOPOGRAPHIC MOUNTAINS ═══ -->
+    <div class="topo-section">
+      <div class="topo-illustration">
+        <div class="mountain-range">
+          <div class="mountain-layer mountain-layer-1"></div>
+          <div class="mountain-layer mountain-layer-2"></div>
+          <div class="mountain-layer mountain-layer-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ THREE LOCATIONS ═══ -->
+    <div class="locations-grid">
+
+      <!-- TOKYO -->
+      <div class="location-card">
+        <div class="location-number">Station I</div>
+        <div class="location-jp">東京</div>
+        <div class="location-name">Tokyo</div>
+        <div class="location-meaning">The Eastern Capital — The Future</div>
+        <div class="location-pillar">Pillar: See · 見る</div>
+        <div class="location-desc">
+          You land in the electric now. The sensory overload of Tokyo is the mirror — it shows you how much noise you've been carrying. The first night together. The first circle. The cohort meets in the flesh for the first time.
+        </div>
+        <ul class="experience-list">
+          <li>Arrival & check-in at curated hotel</li>
+          <li>Welcome dinner — first breaking of bread</li>
+          <li>Opening ceremony — intentions set</li>
+          <li>Shibuya Crossing night walk — the overwhelm as teaching</li>
+          <li>Meiji Shrine morning — silence inside the city</li>
+          <li>Moon Theory Session I — "The Architecture of Identity"</li>
+        </ul>
+      </div>
+
+      <!-- HAKONE -->
+      <div class="location-card">
+        <div class="location-number">Station II</div>
+        <div class="location-jp">箱根</div>
+        <div class="location-name">Hakone</div>
+        <div class="location-meaning">The Mountain Gate — The Purification</div>
+        <div class="location-pillar">Pillar: Purify · 清める</div>
+        <div class="location-desc">
+          The mountains strip the noise. Hot springs dissolve the armor. Hakone sits between Tokyo and Kyoto — between the future and the ancient — and its job is to empty you before the passage begins. Mt. Fuji watches.
+        </div>
+        <ul class="experience-list">
+          <li>Ryokan check-in — traditional inn, tatami, kaiseki</li>
+          <li>Onsen immersion — hot springs purification</li>
+          <li>Hakone Shrine — lakeside torii, forest walk</li>
+          <li>Mt. Fuji viewing (weather permitting)</li>
+          <li>Sound healing session I — Russell Feingold</li>
+          <li>Sharing circle — first vulnerability practice</li>
+          <li>Silence practice — evening in stillness</li>
+        </ul>
+      </div>
+
+      <!-- KYOTO -->
+      <div class="location-card">
+        <div class="location-number">Station III</div>
+        <div class="location-jp">京都</div>
+        <div class="location-name">Kyoto</div>
+        <div class="location-meaning">The Capital of Peace — The Passage</div>
+        <div class="location-pillar">Pillars: Anchor & Become · 錨 · 成</div>
+        <div class="location-desc">
+          The ancient city. 1,600 temples. The passage itself. Three days of core programming where everything you've prepared for converges. Moon Theory meets a thousand years of wisdom. You leave Kyoto knowing who you are.
+        </div>
+        <ul class="experience-list">
+          <li>Machiya check-in — traditional wooden townhouse</li>
+          <li>Fushimi Inari sunrise — 10,000 torii gates, silent walk</li>
+          <li>Moon Theory Sessions II–IV — Deep work</li>
+          <li>Zazen at Shunkoin Temple with Rev. Kawakami</li>
+          <li>Kintsugi workshop — repair your bowl with gold</li>
+          <li>Calligraphy & woodblock — presence through craft</li>
+          <li>Tea ceremony — presence made physical</li>
+          <li>Hot seat coaching — your breakthrough, witnessed</li>
+          <li>Peak ceremony night — fire + sound healing in temple garden</li>
+          <li>Jidai Matsuri — Festival of the Ages (Oct 22)</li>
+          <li>Closing ceremony — 90-day plans sealed</li>
+          <li>Farewell kaiseki dinner — the last supper</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ═══ TRANSFORMATION: BEFORE → AFTER ═══ -->
+    <div class="transformation-section">
+      <div class="transform-col">
+        <div class="transform-label">You Arrive Carrying</div>
+        <div class="transform-item transform-item-fade">The identity others built for you</div>
+        <div class="transform-item transform-item-fade">FOMO — the fear that you're missing the life you're supposed to live</div>
+        <div class="transform-item transform-item-fade">Accumulated stories about who you are</div>
+        <div class="transform-item transform-item-fade">Patterns that once protected you but now imprison you</div>
+        <div class="transform-item transform-item-fade">The weight of performing instead of being</div>
+        <div class="transform-item transform-item-fade">A life built on noise, not signal</div>
+      </div>
+      <div class="transform-divider"></div>
+      <div class="transform-col">
+        <div class="transform-label">You Leave Knowing</div>
+        <div class="transform-item">Who you actually are — beneath the armor</div>
+        <div class="transform-item">Where your attention goes and why — by choice, not habit</div>
+        <div class="transform-item">A daily practice that anchors your identity</div>
+        <div class="transform-item">A community of people doing the same work</div>
+        <div class="transform-item">A 90-day action plan for living as the lighthouse</div>
+        <div class="transform-item">The lived experience of kenshō — seeing your true nature</div>
+      </div>
+    </div>
+
+    <!-- ═══ MAP FOOTER / COLOPHON ═══ -->
+    <div class="map-footer">
+      <div class="map-seal">
+        <span>月</span>
+      </div>
+      <p class="map-footer-text">
+        "It is darkest at the base of the lighthouse."<br>
+        The truth you're seeking is already where you stand.<br>
+        Kenshō is the moment you see it.
+      </p>
+      <div class="map-footer-meta">
+        Moon Co · Kenshō 見性 · October 2026 · Tokyo → Hakone → Kyoto<br>
+        10–20 Guests · Application Only · The Passage Begins Now
+      </div>
+    </div>
+
+  </div><!-- end map-frame -->
+</div><!-- end map-wrapper -->
+
+</body>
+</html>
