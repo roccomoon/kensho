@@ -1,0 +1,873 @@
+<title>Difficult to Shop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#EFEDE6;
+  --surface:#F8F6F1;
+  --surface-2:#E6E2D8;
+  --ink:#1A1917;
+  --ink-2:#4A463E;
+  --ink-3:#7C776C;
+  --rule:#D3CEC1;
+  --rule-hard:#B6AF9E;
+  --accent:#1E46B4;
+  --accent-soft:#E2E6F5;
+  --flag:#A83217;
+  --flag-soft:#F2E3DD;
+  --tier-1:#1E46B4;
+  --tier-2:#5C6B2E;
+  --tier-3:#8A4B12;
+
+  --f-display:"Saira Condensed","Oswald","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+
+  --measure:66ch;
+  --pad:clamp(20px,5vw,64px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141311;
+    --surface:#1D1B18;
+    --surface-2:#26231E;
+    --ink:#EDE9E0;
+    --ink-2:#BDB7AA;
+    --ink-3:#8A8478;
+    --rule:#33302A;
+    --rule-hard:#4A463D;
+    --accent:#8CA6FF;
+    --accent-soft:#1E2440;
+    --flag:#E08163;
+    --flag-soft:#33201A;
+    --tier-1:#8CA6FF;
+    --tier-2:#A9BE6E;
+    --tier-3:#D9A05B;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141311;
+  --surface:#1D1B18;
+  --surface-2:#26231E;
+  --ink:#EDE9E0;
+  --ink-2:#BDB7AA;
+  --ink-3:#8A8478;
+  --rule:#33302A;
+  --rule-hard:#4A463D;
+  --accent:#8CA6FF;
+  --accent-soft:#1E2440;
+  --flag:#E08163;
+  --flag-soft:#33201A;
+  --tier-1:#8CA6FF;
+  --tier-2:#A9BE6E;
+  --tier-3:#D9A05B;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.col{max-width:var(--measure)}
+
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.03;letter-spacing:.005em}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+strong{font-weight:600}
+em{font-style:italic}
+
+.label{
+  font-family:var(--f-mono);font-size:11px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+header.mast{
+  border-bottom:1px solid var(--rule-hard);
+  background:var(--surface);
+}
+.mast-inner{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;padding:14px 0}
+.mast-inner .label{color:var(--ink-2)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(48px,9vw,104px) 0 clamp(36px,6vw,64px);border-bottom:1px solid var(--rule)}
+.hero h1{
+  font-size:clamp(52px,12.5vw,138px);
+  font-weight:700;text-transform:uppercase;letter-spacing:-.01em;
+  margin:18px 0 0;
+}
+.hero h1 .quiet{color:var(--ink-3);display:block}
+.hero .deck{margin-top:28px;font-size:clamp(18px,2.2vw,21px);color:var(--ink-2);max-width:58ch}
+.hero .deck b{color:var(--ink);font-weight:600}
+
+.sources-of-margin{
+  margin-top:44px;border-top:1px solid var(--rule-hard);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+.som{padding:18px 20px 20px 0;border-right:1px solid var(--rule)}
+.som:last-child{border-right:0}
+.som .n{font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:600}
+.som h4{font-size:26px;font-weight:600;margin:6px 0 4px;text-transform:uppercase}
+.som p{font-size:14.5px;color:var(--ink-3);line-height:1.45}
+
+/* ---------- generic section ---------- */
+section{padding:clamp(44px,7vw,88px) 0;border-bottom:1px solid var(--rule)}
+.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(30px,4.6vw,46px);font-weight:600;text-transform:uppercase}
+.sec-head .label{white-space:nowrap}
+.body-copy{display:flex;flex-direction:column;gap:18px}
+.body-copy p{max-width:var(--measure)}
+
+/* ---------- the derivation ---------- */
+.qs{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.q{
+  display:grid;grid-template-columns:44px minmax(0,1fr);
+  gap:0 20px;padding:22px 0;border-bottom:1px solid var(--rule);
+}
+.q .k{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);padding-top:3px}
+.q h3{font-size:22px;font-weight:600;margin-bottom:8px}
+.q p{color:var(--ink-2);max-width:62ch}
+
+/* ---------- pull ---------- */
+.pull{
+  margin:34px 0;padding:26px 30px;background:var(--surface);
+  border-left:4px solid var(--accent);max-width:70ch;
+}
+.pull p{font-family:var(--f-display);font-size:clamp(22px,3.2vw,30px);line-height:1.16;font-weight:500}
+.pull .src{margin-top:14px;color:var(--ink-3);font-size:13.5px;font-family:var(--f-body)}
+
+/* ---------- capital cards ---------- */
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--surface);border:1px solid var(--rule);padding:24px}
+.card h3{font-size:24px;font-weight:600;text-transform:uppercase;margin-bottom:4px}
+.card .sub{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.card ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px;display:flex;flex-direction:column;gap:7px}
+
+/* ---------- mechanisms ---------- */
+.tier{margin-top:40px}
+.tier-bar{
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;
+  padding:10px 0;border-top:2px solid var(--tc);border-bottom:1px solid var(--rule);
+}
+.tier-bar .t{font-family:var(--f-display);font-size:22px;font-weight:600;text-transform:uppercase;color:var(--tc)}
+.tier-bar .d{font-size:14.5px;color:var(--ink-3)}
+.tier-1{--tc:var(--tier-1)} .tier-2{--tc:var(--tier-2)} .tier-3{--tc:var(--tier-3)}
+
+.mech{border-bottom:1px solid var(--rule);padding:26px 0}
+.mech-head{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 20px;align-items:start}
+.mech-head .n{
+  font-family:var(--f-mono);font-size:26px;font-weight:600;color:var(--tc);
+  line-height:1;padding-top:4px;font-variant-numeric:tabular-nums;
+}
+.mech-head h3{font-size:clamp(24px,3.4vw,32px);font-weight:600;text-transform:uppercase}
+.mech-head .lede{margin-top:10px;color:var(--ink-2);max-width:62ch}
+.fields{margin:20px 0 0 72px;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:640px){.fields{margin-left:0}}
+.field{background:var(--surface);padding:14px 16px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 18px}
+@media (max-width:560px){.field{grid-template-columns:1fr}}
+.field .label{padding-top:3px}
+.field p{font-size:15px;color:var(--ink-2)}
+.field p + p{margin-top:8px}
+.flag{
+  display:inline;background:var(--flag-soft);color:var(--flag);
+  font-family:var(--f-mono);font-size:12px;font-weight:600;padding:1px 6px;
+  letter-spacing:.04em;white-space:nowrap;
+}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;background:var(--surface-2);position:sticky;top:0;
+}
+tbody th{font-weight:600;white-space:nowrap;color:var(--ink)}
+td{color:var(--ink-2)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+/* ---------- sequence ---------- */
+.seq{display:grid;gap:0;border-top:1px solid var(--rule-hard)}
+.step{display:grid;grid-template-columns:minmax(120px,160px) minmax(0,1fr);gap:0 24px;padding:20px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:600px){.step{grid-template-columns:1fr;gap:6px}}
+.step .when{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em;padding-top:4px}
+.step h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.step p{color:var(--ink-2);font-size:15.5px;max-width:60ch}
+
+/* ---------- risks + asks ---------- */
+.stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:0 24px;padding:15px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+.row .k{font-family:var(--f-display);font-size:19px;font-weight:600;text-transform:uppercase}
+.row p{color:var(--ink-2);font-size:15.5px;max-width:62ch}
+ol.asks{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:9px;max-width:64ch;color:var(--ink-2)}
+ol.asks li::marker{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+
+/* ---------- sources ---------- */
+details.src{border:1px solid var(--rule);background:var(--surface);padding:0}
+details.src summary{
+  cursor:pointer;padding:16px 20px;font-family:var(--f-display);
+  font-size:20px;font-weight:600;text-transform:uppercase;list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary::after{content:"+";font-family:var(--f-mono);color:var(--accent);font-size:20px}
+details.src[open] summary::after{content:"–"}
+.src-body{padding:0 20px 22px;border-top:1px solid var(--rule)}
+.src-body ul{margin:16px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;color:var(--ink-2)}
+.note{font-size:14.5px;color:var(--ink-3);max-width:64ch;margin-top:16px}
+
+/* ---------- footer ---------- */
+footer{padding:44px 0 64px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:baseline}
+.foot p{font-size:14.5px;color:var(--ink-3);max-width:56ch}
+
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  header.mast{position:static}
+  section{break-inside:auto;border-bottom:1px solid #999;padding:18pt 0}
+  .mech,.card,.q,.step{break-inside:avoid}
+  details.src{border:1px solid #999}
+  details.src[open] summary::after,details.src summary::after{content:""}
+  a{color:#000;text-decoration:underline}
+  .hero h1{font-size:44pt}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="mast">
+  <div class="wrap mast-inner">
+    <span class="label">American Lumber × Moon Co.</span>
+    <span class="label">Deliverable 07 · The Sales Mechanism</span>
+    <span class="label">Research current to August 2026</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="thesis">
+      <span class="label">The answer to “how do we make lumber sexy”</span>
+      <h1 id="thesis">You don't<span class="quiet">make it sexy.</span>You make it<br>difficult to shop.</h1>
+      <p class="deck">
+        Brand work routes demand. It does not create margin. In a wholesale operation selling to
+        pallet plants, truss shops and manufacturers, every dollar of margin comes from four places,
+        and <b>every mechanism in this document attaches to one of them</b>. Anything that doesn't is
+        decoration.
+      </p>
+
+      <div class="sources-of-margin">
+        <div class="som"><span class="n">01</span><h4>Freight</h4><p>Moving fiber cheaper than the customer can move it themselves.</p></div>
+        <div class="som"><span class="n">02</span><h4>Conversion</h4><p>Selling parts instead of boards. Reman and cut-to-spec.</p></div>
+        <div class="som"><span class="n">03</span><h4>Risk</h4><p>Holding inventory and price exposure the customer does not want.</p></div>
+        <div class="som"><span class="n">04</span><h4>Removed cost</h4><p>Taking labor, waste and admin out of the customer's plant.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="derivation">
+      <div class="sec-head">
+        <span class="label">Section 01</span>
+        <h2 id="derivation">How we got here</h2>
+      </div>
+      <p class="col" style="color:var(--ink-2);margin-bottom:26px">
+        Five questions, worked in order, because the answer changes at every step.
+      </p>
+      <div class="qs">
+        <div class="q">
+          <span class="k">Q1</span>
+          <div>
+            <h3>Who decides, and what are they optimizing?</h3>
+            <p>A purchasing manager measured on landed cost and on not shutting down the line. That
+            person carries two fears: paying more than the shop down the road, and having the line
+            stop. Fear one is loud and visible. Fear two is expensive and quiet. American's entire
+            operating asset sits on fear two. The current sales mechanism sells into fear one.</p>
+          </div>
+        </div>
+        <div class="q">
+          <span class="k">Q2</span>
+          <div>
+            <h3>What are the physics of the transaction?</h3>
+            <p>Thin percentage margins on a standard trading unit of roughly 25,000 to 40,000 board
+            feet. Freight costs nearly the same whether a trailer is full or nearly full, so load
+            optimization is a margin lever, not a courtesy. At published trading spreads measured in
+            tens of dollars per MBF, one point of win rate outperforms a brand refresh.</p>
+          </div>
+        </div>
+        <div class="q">
+          <span class="k">Q3</span>
+          <div>
+            <h3>Has anyone already tried to disrupt this?</h3>
+            <p>Yes. What happened to them is the most useful fact in this document, and it points
+            directly at American. Section 02.</p>
+          </div>
+        </div>
+        <div class="q">
+          <span class="k">Q4</span>
+          <div>
+            <h3>Where is the smart capital going?</h3>
+            <p>Into conversion and consolidation. Not into price discovery. Section 03.</p>
+          </div>
+        </div>
+        <div class="q">
+          <span class="k">Q5</span>
+          <div>
+            <h3>So what is the highest-profit change available first?</h3>
+            <p>Speed of quote. It is nearly free, it compounds on demand the company already
+            receives, and it is the only lever that lifts win rate without touching price.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="graveyard">
+      <div class="sec-head">
+        <span class="label">Section 02</span>
+        <h2 id="graveyard">The graveyard</h2>
+      </div>
+      <div class="body-copy">
+        <p><strong>Yesler.</strong> Founded 2019 in Seattle by a Weyerhaeuser veteran. A digital B2B
+        marketplace for lumber and building materials. Raised roughly $10.1 million. Wound down
+        operations in February 2024.</p>
+        <p>The same leadership team relaunched as <strong>Lumber Runner Trading</strong>: a
+        conventional wholesale trading company that uses its technology privately. They act as an
+        extension of a mill's sales team, offer flexible commercial structures, and provide
+        automated replenishment for buyers.</p>
+      </div>
+
+      <div class="pull">
+        <p>“The tech we build is only for our use, but we'll use it to create efficiency for our
+        suppliers and customers.”</p>
+        <p class="src">Matt Meyers, founder of Yesler, on launching Lumber Runner Trading.</p>
+      </div>
+
+      <div class="body-copy">
+        <p><strong>The lesson.</strong> In industrial lumber the neutral marketplace loses. Price
+        discovery was never the scarce thing. Credit, grading judgment, freight execution and
+        answering the phone at 6:40 a.m. are the scarce things. A platform that only matches buyer to
+        seller strips out the exact functions that make the trade work.</p>
+        <p><strong>Why that is good news.</strong> The disruption is available to the operator, not to
+        the software company. American already owns what Yesler could never buy: inventory, plants,
+        remanufacturing lines, freight through Lane One, forty years of relationships, and a credit
+        book. The missing layer is tooling and commercial packaging. That layer is now purchasable
+        off the shelf, which was not true in 2019.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="capital">
+      <div class="sec-head">
+        <span class="label">Section 03</span>
+        <h2 id="capital">Where the money is moving</h2>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h3>UFP Packaging</h3>
+          <p class="sub">PalletOne · national network</p>
+          <ul>
+            <li>States it operates the largest pallet manufacturing network in the United States.</li>
+            <li>Stated keys to success: low-cost production through automation and robotics, plus
+            competitively priced industrial-grade fiber procurement.</li>
+            <li>2026 acquisitions in the Northeast and Upper Midwest added a reported $105M+ in
+            combined annual revenue.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Conner Industries</h3>
+          <p class="sub">Fort Worth, Texas · cut stock</p>
+          <ul>
+            <li>Cut lumber for pallet, crate and skid parts, plus assembled products.</li>
+            <li>Private-equity recapitalized and grown by acquisition. Reported 17 plants across
+            twelve states and 300+ million board feet processed annually. <span class="flag">VERIFY</span></li>
+            <li>Integrated packaging division built through five acquisitions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="body-copy" style="margin-top:26px">
+        <p>Read those two together and the pattern is unambiguous. Capital is consolidating around
+        <strong>conversion</strong> and around <strong>fiber procurement</strong>, not around trading
+        boards. Conner is a Fort Worth company doing to the cut-stock market what American Lumber's
+        founder started doing in Fort Worth in 1986.</p>
+        <p>Which means American's remanufacturing and cut-to-spec capability is not a service line to
+        mention on a website. It is the asset that sets the company's value at transition.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="mechs">
+      <div class="sec-head">
+        <span class="label">Section 04</span>
+        <h2 id="mechs">Ten mechanisms</h2>
+      </div>
+      <p class="col" style="color:var(--ink-2)">
+        Ranked by profit per unit of effort, not by ambition. Bracketed items need BJ's numbers
+        before anyone forecasts a result.
+      </p>
+
+      <!-- TIER 1 -->
+      <div class="tier tier-1">
+        <div class="tier-bar">
+          <span class="t">Tier 1 · inside 90 days</span>
+          <span class="d">Cheap, countable, low risk. These pay for everything below them.</span>
+        </div>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">01</span>
+            <div>
+              <h3>Quote velocity as the product</h3>
+              <p class="lede">Compress inbound request to priced, delivered quote from hours or days
+              to minutes. Every request through <span class="num">ibuymylumber@</span>, phone or rep
+              gets logged, timed and answered against a published internal standard.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>When four suppliers quote the same species and grade, the order often goes to
+              whoever answers first with a number the buyer can act on. A buyer who gets a workable
+              number in fifteen minutes frequently stops calling, because calls two and three cost
+              time and only sometimes save money. This raises win rate on demand American already
+              receives. No new spend, no new customers required.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>Baseline first: <span class="flag">BASELINE NEEDED</span> median quote
+              turnaround by product line and by rep. Then a quoting layer over the existing ERP.
+              A vendor category now exists for industrial distributors that parses RFQs from email,
+              PDF and spreadsheet into ERP-ready quotes. Their speed claims are marketing until a
+              paid pilot proves them. Also needs a rule for what a rep may quote without
+              approval, so speed is not gated by Barry or BJ.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Median and 90th-percentile turnaround. Quote-to-order win rate. Quotes per rep
+              per day. Share of inbound requests that get any answer at all, which is usually the
+              number that surprises the owner.</p></div></div>
+            <div class="field"><span class="label">Bonus</span>
+              <div><p>Once the metric is real it becomes the campaign. “Quoted in thirty minutes” is
+              a promise a competitor cannot copy with a logo. Same promise as CUT THROUGH, except
+              operations can prove it. Do not publish a time commitment until the floor has held it
+              for a full quarter.</p></div></div>
+          </div>
+        </article>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">02</span>
+            <div>
+              <h3>Change the unit of comparison</h3>
+              <p class="lede">Redesign the quote document itself. Stop quoting price per MBF. Quote
+              delivered cost per unit of the customer's output: per pallet, per crate, per truss,
+              including freight, yield and the labor they will not spend.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>A buyer comparing dollars per MBF is running a commodity auction. A buyer
+              comparing cost per finished pallet is running a business case, and business cases
+              favor the supplier who removes work. Cheapest way off a bid list without cutting
+              price.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>Yield assumptions per product line and honest freight math. A one-week pricing
+              template project. It also forces the sales team to ask questions they do not currently
+              ask, which is how account intelligence gets built.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Win rate on the new format against the old. Average order value. Margin per
+              order.</p></div></div>
+          </div>
+        </article>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">03</span>
+            <div>
+              <h3>Reactivation before acquisition</h3>
+              <p class="lede">Pull every account that bought in the last 24 to 36 months and went
+              quiet. Rank by historical margin. Work the list with a specific reason to call: a lane
+              with capacity, a cut program, an index-linked offer.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>The cheapest revenue in the building is a lapsed customer already in the vendor
+              master, already through credit, who already knows the delivery works. Acquisition
+              costs multiples of reactivation.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>A clean transaction history export. <span class="flag">CONFIRM</span> which
+              system holds order history and whether a lapsed-account report can be pulled this
+              week.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Accounts reactivated. Revenue and margin from them. Cost per reactivation
+              against cost per new logo.</p></div></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="tier tier-2">
+        <div class="tier-bar">
+          <span class="t">Tier 2 · six to twelve months</span>
+          <span class="d">Structural. These change the shape of the P&amp;L.</span>
+        </div>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">04</span>
+            <div>
+              <h3>Sell parts, not boards</h3>
+              <p class="lede">Deliberately shift mix toward cut stock and components. Pre-cut deck
+              boards, stringers, notched stringers, crate parts, kitted bundles ready to run.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>Three things at once. It raises realized value per board foot. It removes saw
+              labor, waste handling and equipment overhead from the customer's plant, which is the
+              argument, not the feature. And it is sticky: a plant re-tooled around receiving parts
+              does not casually swap back to a supplier who ships boards. Conner and Millwood built
+              national businesses on that sentence. American has the equipment and the species
+              position to sell it across Texas, Alabama and Mexico.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p><span class="flag">CONFIRM</span> current share of revenue from reman and
+              cut-to-spec, by line. Capacity analysis on the reman lines. A pricing model that
+              captures the value transferred instead of pricing cut stock as lumber plus a small
+              adder.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Cut-stock share of revenue and of gross profit. Margin per MBF converted
+              against straight. Retention of cut-stock customers against board customers.</p></div></div>
+          </div>
+        </article>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">05</span>
+            <div>
+              <h3>On-plant inventory programs</h3>
+              <p class="lede">Put American-owned or American-managed inventory inside the customer's
+              yard. Agreed min and max levels, replenishment triggered by American, one consolidated
+              invoice, no purchase order per load.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>This is the mechanism that ends the price call. In industrial distribution,
+              onsite vendor-managed programs are reported to run materially higher gross margins
+              than branch business with retention above 90%, because switching means disrupting
+              inventory flow, reporting and internal approvals rather than changing a number on a
+              PO. The lumber version will not carry fastener margins. The switching-cost mechanic
+              transfers exactly.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>Working capital and discipline. A balance-sheet decision, not a marketing
+              decision. Start with one or two trusted high-volume accounts, not a program launch.
+              Consignment terms, shrink and damage policy and credit exposure need CFO sign-off.
+              <span class="flag">CONFIRM</span> appetite for consigned inventory and current DSO.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Share of wallet at enrolled accounts before and after. Revenue per account.
+              Turns on consigned stock. Retention.</p></div></div>
+          </div>
+        </article>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">06</span>
+            <div>
+              <h3>Sell price certainty, not just supply certainty</h3>
+              <p class="lede">Give buyers a menu instead of one spot number: spot, fixed price for a
+              defined window and volume, or index-linked pricing against a published market index
+              with an agreed collar.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>Index-based pricing is already an accepted structure in the pallet trade, with
+              recognized tradeoffs against fixed pricing. Buyers with budget cycles pay for
+              predictability. American's position is certainty. Right now certainty is being sold on
+              delivery only, and price, the other half of the customer's anxiety, is handed to the
+              market.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>Real risk management, not enthusiasm. Physically delivered CME Lumber futures
+              exist (LBR, 27,500 board feet per contract) and cash forward contracting is
+              established practice, but basis risk against a specific SYP item is genuine. Written
+              hedging policy, position limits and a named owner before a single fixed-price contract
+              is signed. <span class="flag">CONFIRM</span> whether American hedges today and who owns
+              price risk.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Percentage of volume under term structures. Margin stability quarter over
+              quarter. Retention through a price spike, which is the real test.</p></div></div>
+          </div>
+        </article>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">07</span>
+            <div>
+              <h3>Freight as a published product</h3>
+              <p class="lede">Turn the Lane One relationship and the below-truckload capability into
+              a stated offer: named lanes, order cutoff times, delivery windows, mixed-load rules,
+              minimums.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>Freight is where a regional operator beats a national roll-up. Consolidators
+              optimize full truckloads for national accounts. The pallet plant that needs 18,000
+              board feet on Thursday is a nuisance to them and a defensible, profitable customer for
+              American. Mixed loads also raise trailer utilization, and utilization is
+              margin.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>Lane density data and an honest look at which small-order business actually
+              earns. <span class="flag">CONFIRM</span> below-truckload order economics and the Lane
+              One commercial structure.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Loads per lane. Trailer utilization. Margin per mixed load. On-time percentage.
+              Accounts won specifically on the below-truckload option.</p></div></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="tier tier-3">
+        <div class="tier-bar">
+          <span class="t">Tier 3 · the bigger swings</span>
+          <span class="d">New lines on the P&amp;L. This is where disruption actually lives.</span>
+        </div>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">08</span>
+            <div>
+              <h3>Terms as a growth instrument</h3>
+              <p class="lede">Structured net terms for smaller pallet plants and fabricators,
+              underwritten against their transaction history with American, delivered through an
+              established B2B net-terms provider rather than out of the company's own pocket.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>The supplier who finances a small manufacturer's growth owns that
+              manufacturer's volume. Embedded net-terms products are growing in B2B distribution
+              because transaction data makes underwriting cheap and credit is the stickiest
+              relationship in commerce. Customer-side pitch: take the bigger order, pay on a schedule
+              that matches when your own customer pays you.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>Credit policy, a partner who carries the risk, and clarity about whose balance
+              sheet is exposed. Do not solve this with American's own.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Order size before and after enrollment. Bad debt rate. Revenue from
+              credit-enabled accounts. DSO.</p></div></div>
+          </div>
+        </article>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">09</span>
+            <div>
+              <h3>The Certainty Contract</h3>
+              <p class="lede">Package mechanisms 04 through 08 into one named agreement: agreed
+              weekly volume, cut to spec, delivered in a named window on a named lane, priced
+              against an index with a collar, partly consigned, invoiced once, with terms.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>Every competitor sells truckloads. This sells a supply program with a term. It
+              changes the unit of sale from a transaction to a relationship with a renewal date,
+              which changes buyer behavior from shopping to renewing. It is also the clearest driver
+              of value at transition: contracted volume with documented retention is a different
+              asset than a book of spot relationships living in three family members'
+              phones.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p>Everything above it, plus the discipline to refuse customers who want the
+              program's price without the program's commitment.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Contracted volume as a share of total. Renewal rate. Margin premium to spot.
+              Concentration risk.</p></div></div>
+          </div>
+        </article>
+
+        <article class="mech">
+          <div class="mech-head">
+            <span class="n">10</span>
+            <div>
+              <h3>The corridor nobody else can copy</h3>
+              <p class="lede">Build the position around the United States and Mexico industrial
+              packaging corridor. It is the least-used asset in the entire dossier and it appears
+              nowhere in the current company language.</p>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><span class="label">Why it pays</span>
+              <div><p>Two forces converge. Nearshoring keeps adding manufacturing on both sides of
+              the border, and every one of those plants ships on wood. Meanwhile domestic SYP carries
+              no import duty while Canadian softwood carries stacked antidumping, countervailing and
+              Section 232 exposure, reported in the mid-thirty-percent range during 2026.
+              <span class="flag">VERIFY</span> Rates moved repeatedly through the year and differ by
+              producer, so never state one number as settled. Southern mill capacity is expanding at
+              the same time.</p>
+              <p>A Texas company with Alabama manufacturing, maquiladora operating history from the
+              late 1980s, cut-stock capability and a freight partner is positioned for that corridor
+              in a way a Pacific Northwest trader or a Midwestern roll-up is not.</p></div></div>
+            <div class="field"><span class="label">Requires</span>
+              <div><p><span class="flag">CONFIRM</span> current Mexico volume, entities, cross-border
+              logistics capability, and whether this is a growth priority or a legacy
+              footnote.</p></div></div>
+            <div class="field"><span class="label">Measure</span>
+              <div><p>Cross-border revenue. Customer count by corridor. Margin by corridor.</p></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="outcomes">
+      <div class="sec-head">
+        <span class="label">Section 05</span>
+        <h2 id="outcomes">Against the three outcomes</h2>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Mechanism</th><th scope="col">Margin</th><th scope="col">Hiring</th><th scope="col">Transition value</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">01 Quote velocity</th><td>Win rate up at constant price</td><td>New reps productive faster</td><td>Documented process, not tribal memory</td></tr>
+            <tr><th scope="row">02 Unit of comparison</th><td>Escapes the commodity auction</td><td>—</td><td>A repeatable sales method</td></tr>
+            <tr><th scope="row">03 Reactivation</th><td>Cheapest revenue available</td><td>—</td><td>Proves the book is bigger than it looks</td></tr>
+            <tr><th scope="row">04 Cut stock mix</th><td>Largest single margin lever</td><td>Skilled reman roles to fill</td><td>Conversion assets are what acquirers pay for</td></tr>
+            <tr><th scope="row">05 On-plant inventory</th><td>Share of wallet</td><td>—</td><td>Contracted relationships</td></tr>
+            <tr><th scope="row">06 Price certainty</th><td>Margin stability</td><td>—</td><td>Predictable earnings</td></tr>
+            <tr><th scope="row">07 Freight product</th><td>Utilization and defensibility</td><td>Drivers and dispatch</td><td>An owned lane network</td></tr>
+            <tr><th scope="row">08 Terms</th><td>Larger orders</td><td>—</td><td>Credit-qualified customer base</td></tr>
+            <tr><th scope="row">09 Certainty Contract</th><td>Premium to spot</td><td>—</td><td>Recurring, transferable revenue</td></tr>
+            <tr><th scope="row">10 Corridor</th><td>Structural tailwind</td><td>—</td><td>A story an acquirer can underwrite</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The pattern: mechanisms 01 through 03 pay for mechanisms 04 through 10.</p>
+    </section>
+
+    <section aria-labelledby="seq">
+      <div class="sec-head">
+        <span class="label">Section 06</span>
+        <h2 id="seq">Sequencing</h2>
+      </div>
+      <div class="seq">
+        <div class="step">
+          <span class="when">Days 1–30</span>
+          <div><h3>Measure</h3><p>Instrument the funnel. Median quote turnaround, quote count, win
+          rate, unanswered request rate, margin by product line, lapsed account list. No new tools
+          yet. Most of this already sits in the ERP and has never been reported.</p></div>
+        </div>
+        <div class="step">
+          <span class="when">Days 31–90</span>
+          <div><h3>Two moves</h3><p>Redesign the quote document. Run one paid pilot of a quoting
+          automation vendor against a single product line. Start the reactivation list. All three
+          are countable by day 90.</p></div>
+        </div>
+        <div class="step">
+          <span class="when">Months 4–9</span>
+          <div><h3>Mix and lock-in</h3><p>Cut-stock pricing model and a targeted campaign to pallet
+          plants. One or two on-plant inventory pilots with trusted accounts. Publish lanes and
+          cutoff times.</p></div>
+        </div>
+        <div class="step">
+          <span class="when">Months 9–18</span>
+          <div><h3>Structure</h3><p>Hedging policy, then the first index-linked and fixed-price
+          offers. Net-terms partner. Package the Certainty Contract and sell it into the
+          corridor.</p></div>
+        </div>
+      </div>
+      <p class="note">Do not invert this order. Selling price certainty before the company can
+      measure its own quote turnaround is how a family business loses money quickly.</p>
+    </section>
+
+    <section aria-labelledby="risks">
+      <div class="sec-head">
+        <span class="label">Section 07</span>
+        <h2 id="risks">Risks, stated honestly</h2>
+      </div>
+      <div class="stack">
+        <div class="row"><span class="k">Hedging</span><p>Basis risk between futures and specific SYP
+        items is real. A fixed-price book without a written policy is a speculation business wearing
+        a lumber costume.</p></div>
+        <div class="row"><span class="k">Consignment</span><p>On-plant inventory consumes working
+        capital and creates shrink and damage disputes. Start narrow.</p></div>
+        <div class="row"><span class="k">Credit</span><p>Net terms expand orders and expand bad debt.
+        Use a partner that carries risk.</p></div>
+        <div class="row"><span class="k">Vendors</span><p>The AI quoting category is young and its
+        claims are aggressive. Pilot on one product line, measure against a baseline, sign nothing
+        multi-year.</p></div>
+        <div class="row"><span class="k">Cannibalization</span><p>Cut stock compresses a customer's
+        own operation. Some will resist. Sell it first to the ones with labor problems.</p></div>
+        <div class="row"><span class="k">Competition</span><p>Conner and UFP have more capital.
+        American's defense is regional freight density, below-truckload service, family
+        responsiveness and the corridor. It is not price.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="asks">
+      <div class="sec-head">
+        <span class="label">Section 08</span>
+        <h2 id="asks">What we need from BJ</h2>
+      </div>
+      <p class="col" style="color:var(--ink-2);margin-bottom:22px">These extend the fifteen discovery
+      questions. They are the numbers that gate every forecast above.</p>
+      <ol class="asks">
+        <li>Median quote turnaround today, and what share of inbound requests get quoted at all.</li>
+        <li>Quote-to-order win rate, by product line if it exists.</li>
+        <li>Revenue and gross margin split: straight lumber against reman and cut-to-spec.</li>
+        <li>Below-truckload order economics, and the commercial structure with Lane One Transport.</li>
+        <li>Current Mexico volume and cross-border capability.</li>
+        <li>Whether the company hedges price risk today, and who owns that decision.</li>
+        <li>DSO, bad debt rate, and appetite for consigned inventory.</li>
+        <li>What system holds order history, and whether a lapsed-account report can be produced this week.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="sources" style="border-bottom:0">
+      <div class="sec-head">
+        <span class="label">Section 09</span>
+        <h2 id="sources">Evidence</h2>
+      </div>
+      <details class="src">
+        <summary>Sources and standing rules</summary>
+        <div class="src-body">
+          <p class="note" style="margin-top:18px"><strong>Two claims are deliberately excluded from
+          this page.</strong> The widely recycled statistic that 78% of B2B buyers purchase from the
+          first vendor to respond has weak provenance and is not used. Vendor speed claims for AI
+          quoting tools are marketing until a paid pilot proves them here. The full claim ledger,
+          with classification, source and as-of date for every figure, ships with the working
+          files.</p>
+          <ul>
+            <li><a href="https://www.geekwire.com/2021/seattle-startup-yesler-raises-3-3m-b2b-lumber-building-materials-marketplace/">Yesler funding, GeekWire</a></li>
+            <li><a href="https://www.building-products.com/new-wholesaler-combines-high-tech-with-traditional-trading/">Lumber Runner launch, Building Products Digest</a></li>
+            <li><a href="https://www.lumruntrading.com/">Lumber Runner Trading</a></li>
+            <li><a href="https://www.prnewswire.com/news-releases/ufp-packaging-expands-national-pallet-manufacturing-network-strengthening-coast-to-coast-reach-302762640.html">UFP Packaging network expansion, PRNewswire, 2026</a></li>
+            <li><a href="https://www.woodworkingnetwork.com/wood/pricing-supply/lumber-products-firm-conner-industries-receives-10-million-capital-infusion">Conner Industries capital infusion, Woodworking Network</a></li>
+            <li><a href="https://www.connerindustries.com/pallet-lumber-wholesale-pallet-cut-parts/">Conner Industries cut parts</a></li>
+            <li><a href="https://www.millwoodinc.com/lumber-panels/precut-pallet-lumber/">Millwood pre-cut pallet lumber</a></li>
+            <li><a href="https://www.olyforest.com/pallet-industry-news-blog/index-pricing-palletspros-cons">Index pricing for pallets, Olympic Forest Products</a></li>
+            <li><a href="https://www.cmegroup.com/articles/faqs/lumber-futures-faq.html">CME Lumber futures FAQ</a></li>
+            <li><a href="https://www.congress.gov/crs-product/R48781">US–Canada softwood lumber trade, Congressional Research Service</a></li>
+            <li><a href="https://www.cassidylevy.com/news/section-232-action-includes-wood-tariffs-customs-valuation-enforcement/">Section 232 wood tariffs, Cassidy Levy Kent</a></li>
+            <li><a href="https://forisk.com/forest-market-bulletin-august-2026-sawmill-update/">Forisk sawmill update, August 2026</a></li>
+            <li><a href="https://www.resourcewise.com/market-watch-blog/size-matters-new-southern-yellow-pine-sawmills-scale-for-efficiency">New SYP sawmill scale, ResourceWise</a></li>
+            <li><a href="https://www.fastmarkets.com/insights/annual-pallet-estimates-viewpoint/">US pallet market estimates, Fastmarkets</a></li>
+            <li><a href="https://fastenal.eu/onsite/">Fastenal onsite vendor-managed inventory</a></li>
+            <li><a href="https://www.ibisworld.com/united-states/industry/lumber-wholesaling/921/">Lumber wholesaling in the US, IBISWorld</a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <span class="label">Moon Co. for American Lumber Inc.</span>
+      <p style="margin-top:8px">Working document. No revenue figure, employee count, customer or
+      performance result is stated as fact anywhere in this package.</p>
+    </div>
+    <span class="label">Deliverable 07 · August 2026</span>
+  </div>
+</footer>
